@@ -8,7 +8,7 @@
 :root {
   --fond: #faf7f1; --papier: #ffffff; --encre: #1b1a17; --taupe: #5e574b; --ligne: #e3dacb;
   --or: #9c7b3c; --or-doux: #f1e8d6; --bandeau: #0d0d0e; --bandeau-txt: #f4efe5; --bandeau-or: #d6bd84;
-  --fait: #3f7a52; --fait-fond: #e3efe6; --encours: #a86a12; --encours-fond: #f7ead3;
+  --fait: #3f7a52; --fait-fond: #e3efe6; --presque: #1f7f86; --presque-fond: #dcf0f1; --encours: #a86a12; --encours-fond: #f7ead3;
   --commande: #3d5f8c; --commande-fond: #e2e9f3; --avenir: #8d877b; --avenir-fond: #efece6; --alerte: #b42318; --alerte-fond: #fdecea;
   --titre: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --texte: "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
@@ -16,12 +16,12 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --fond: #121214; --papier: #1a1a1c; --encre: #efe9de; --taupe: #a8a092; --ligne: #2c2a26;
   --or: #d6bd84; --or-doux: #2a2418; --bandeau: #080809; --bandeau-txt: #f4efe5; --bandeau-or: #d6bd84;
-  --fait: #7fbf92; --fait-fond: #1d2b21; --encours: #e0a957; --encours-fond: #2e2416;
+  --fait: #7fbf92; --fait-fond: #1d2b21; --presque: #6fcbd2; --presque-fond: #152b2d; --encours: #e0a957; --encours-fond: #2e2416;
   --commande: #8fb0dc; --commande-fond: #1c2531; --avenir: #8f897d; --avenir-fond: #222220; --alerte: #ff8a7a; --alerte-fond: #2e1816; color-scheme: dark; } }
 :root[data-theme="dark"] {
   --fond: #121214; --papier: #1a1a1c; --encre: #efe9de; --taupe: #a8a092; --ligne: #2c2a26;
   --or: #d6bd84; --or-doux: #2a2418; --bandeau: #080809; --bandeau-txt: #f4efe5; --bandeau-or: #d6bd84;
-  --fait: #7fbf92; --fait-fond: #1d2b21; --encours: #e0a957; --encours-fond: #2e2416;
+  --fait: #7fbf92; --fait-fond: #1d2b21; --presque: #6fcbd2; --presque-fond: #152b2d; --encours: #e0a957; --encours-fond: #2e2416;
   --commande: #8fb0dc; --commande-fond: #1c2531; --avenir: #8f897d; --avenir-fond: #222220; --alerte: #ff8a7a; --alerte-fond: #2e1816; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { background: var(--fond); color: var(--encre); font: 300 16px/1.6 var(--texte); }
@@ -68,22 +68,22 @@ section { padding-block: 64px; border-bottom: 1px solid var(--ligne); scroll-mar
 .choix li p::before { content: "✓"; color: var(--fait); font-weight: 500; margin-right: 8px; }
 .barre { display: grid; grid-template-columns: repeat(auto-fit, minmax(10px, 1fr)); gap: 4px; height: 10px; }
 .seg { border-radius: 2px; }
-.seg.fait { background: var(--fait); } .seg.encours { background: var(--encours); } .seg.commande { background: var(--commande); } .seg.avenir { background: var(--avenir-fond); border: 1px solid var(--ligne); }
+.seg.fait { background: var(--fait); } .seg.presque { background: var(--presque); } .seg.encours { background: var(--encours); } .seg.commande { background: var(--commande); } .seg.avenir { background: var(--avenir-fond); border: 1px solid var(--ligne); }
 .legende { display: flex; flex-wrap: wrap; gap: 18px; margin: 12px 0 26px; font-size: 13px; color: var(--taupe); }
 .lg { display: inline-flex; align-items: center; gap: 7px; }
 .pt { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.pt.fait { background: var(--fait); } .pt.encours { background: var(--encours); } .pt.commande { background: var(--commande); } .pt.avenir { background: var(--avenir); }
+.pt.fait { background: var(--fait); } .pt.presque { background: var(--presque); } .pt.encours { background: var(--encours); } .pt.commande { background: var(--commande); } .pt.avenir { background: var(--avenir); }
 .etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); column-gap: 32px; }
 .etape { display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid var(--ligne); min-width: 0; }
 .num { font-family: var(--titre); font-size: 22px; color: var(--avenir); width: 30px; flex: none; font-variant-numeric: tabular-nums; line-height: 1.2; }
-.etape.encours .num { color: var(--encours); } .etape.fait .num { color: var(--fait); } .etape.commande .num { color: var(--commande); }
+.etape.encours .num { color: var(--encours); } .etape.fait .num { color: var(--fait); } .etape.presque .num { color: var(--presque); } .etape.commande .num { color: var(--commande); }
 .et-corps { min-width: 0; flex: 1; }
 .et-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .et-tete h3 { font-size: 21px; line-height: 1.25; }
 .etape.avenir h3 { color: var(--taupe); }
 .note { margin-top: 4px; font-size: 14px; color: var(--taupe); }
 .puce { flex: none; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
-.puce.fait { color: var(--fait); background: var(--fait-fond); } .puce.encours { color: var(--encours); background: var(--encours-fond); }
+.puce.fait { color: var(--fait); background: var(--fait-fond); } .puce.presque { color: var(--presque); background: var(--presque-fond); } .puce.encours { color: var(--encours); background: var(--encours-fond); }
 .puce.commande { color: var(--commande); background: var(--commande-fond); } .puce.avenir { color: var(--avenir); background: var(--avenir-fond); }
 .jour { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 40px; padding: 28px 0; border-top: 1px solid var(--ligne); }
 .jour header { grid-row: span 9; }
@@ -189,7 +189,7 @@ html { scroll-behavior: smooth; }
 </div></div>
 
 <nav class="index" aria-label="Sections"><div class="gout">
-  <a href="#decisions">À décider</a><a href="#avancement">Avancement</a><a href="#journal">Journal</a>
+  <a href="#decisions">À décider</a><a href="#avancement">Avancement</a><a href="#budget">Budget</a><a href="#journal">Journal</a>
   <a href="#photos">Photos</a><a href="#avenir">À venir</a><a href="#equipe">Équipe</a>
 </div></nav>
 
@@ -205,6 +205,45 @@ html { scroll-behavior: smooth; }
   <section id="avancement">
     <div class="s-tete"><h2>Avancement</h2><p>Les grandes étapes, dans l'ordre du chantier.</p></div>
     <div class="barre" role="img" aria-label="14 étapes"><span class="seg encours" title="Démolition et déblaiement"></span><span class="seg encours" title="Béton : sciage, tranchées et fosse d&#x27;ascenseur"></span><span class="seg encours" title="Plomberie et gaz bruts"></span><span class="seg encours" title="Électricité brute"></span><span class="seg avenir" title="Toiture"></span><span class="seg avenir" title="Structure et cloisons"></span><span class="seg avenir" title="Chauffage et climatisation"></span><span class="seg avenir" title="Isolation"></span><span class="seg avenir" title="Gypse et joints"></span><span class="seg avenir" title="Peinture"></span><span class="seg avenir" title="Planchers et céramique"></span><span class="seg avenir" title="Finition : cuisines, ébénisterie, portes, appareils"></span><span class="seg commande" title="Ascenseur"></span><span class="seg commande" title="Solaire et batteries"></span></div><div class="legende"><span class="lg"><i class="pt encours"></i>4 en cours</span> <span class="lg"><i class="pt commande"></i>2 commandé</span> <span class="lg"><i class="pt avenir"></i>8 à venir</span></div><ol class="etapes"><li class="etape encours"><span class="num">01</span><div class="et-corps"><div class="et-tete"><h3>Démolition et déblaiement</h3><span class="puce encours">En cours</span></div><p class="note">Démolition faite d&#x27;août à octobre; nettoyage final des étages</p></div></li><li class="etape encours"><span class="num">02</span><div class="et-corps"><div class="et-tete"><h3>Béton : sciage, tranchées et fosse d&#x27;ascenseur</h3><span class="puce encours">En cours</span></div><p class="note">Sciage du béton en cours pour les tranchées de plomberie</p></div></li><li class="etape encours"><span class="num">03</span><div class="et-corps"><div class="et-tete"><h3>Plomberie et gaz bruts</h3><span class="puce encours">En cours</span></div><p class="note">Gaz en finition, conduites d&#x27;eau commencées</p></div></li><li class="etape encours"><span class="num">04</span><div class="et-corps"><div class="et-tete"><h3>Électricité brute</h3><span class="puce encours">En cours</span></div><p class="note">Ancienne installation retirée; déplacement des gros panneaux commencé le 26 novembre</p></div></li><li class="etape avenir"><span class="num">05</span><div class="et-corps"><div class="et-tete"><h3>Toiture</h3><span class="puce avenir">À venir</span></div><p class="note">Commande de l&#x27;isolant lancée; production de 3 à 4 semaines, pose selon le permis</p></div></li><li class="etape avenir"><span class="num">06</span><div class="et-corps"><div class="et-tete"><h3>Structure et cloisons</h3><span class="puce avenir">À venir</span></div><p class="note">Plan mis à jour le 25 novembre; corrections en cours selon tes commentaires</p></div></li><li class="etape avenir"><span class="num">07</span><div class="et-corps"><div class="et-tete"><h3>Chauffage et climatisation</h3><span class="puce avenir">À venir</span></div><p class="note">En attente de ton choix de système (avant le 4 décembre)</p></div></li><li class="etape avenir"><span class="num">08</span><div class="et-corps"><div class="et-tete"><h3>Isolation</h3><span class="puce avenir">À venir</span></div></div></li><li class="etape avenir"><span class="num">09</span><div class="et-corps"><div class="et-tete"><h3>Gypse et joints</h3><span class="puce avenir">À venir</span></div></div></li><li class="etape avenir"><span class="num">10</span><div class="et-corps"><div class="et-tete"><h3>Peinture</h3><span class="puce avenir">À venir</span></div></div></li><li class="etape avenir"><span class="num">11</span><div class="et-corps"><div class="et-tete"><h3>Planchers et céramique</h3><span class="puce avenir">À venir</span></div></div></li><li class="etape avenir"><span class="num">12</span><div class="et-corps"><div class="et-tete"><h3>Finition : cuisines, ébénisterie, portes, appareils</h3><span class="puce avenir">À venir</span></div></div></li><li class="etape commande"><span class="num">13</span><div class="et-corps"><div class="et-tete"><h3>Ascenseur</h3><span class="puce commande">Commandé</span></div><p class="note">Fabrication après les mesures finales et le choix des finis</p></div></li><li class="etape commande"><span class="num">14</span><div class="et-corps"><div class="et-tete"><h3>Solaire et batteries</h3><span class="puce commande">Commandé</span></div><p class="note">Commande confirmée le 24 novembre</p></div></li></ol>
+  </section>
+<style>
+.b-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; margin-bottom: 22px; }
+.b-chiffres div { background: var(--papier); border: 1px solid var(--ligne); border-top: 3px solid var(--or); padding: 16px 18px; min-width: 0; }
+.b-chiffres b { display: block; font-family: var(--titre); font-size: 30px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.b-chiffres span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--taupe); }
+.b-total { height: 12px; background: var(--avenir-fond); border: 1px solid var(--ligne); border-radius: 999px; overflow: hidden; }
+.b-total i, .b-barre i { display: block; height: 100%; background: var(--fait); }
+.b-legende { font-size: 13px; color: var(--taupe); margin: 8px 0 26px; }
+.defile { overflow-x: auto; }
+table.budget { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 720px; }
+table.budget th { text-align: left; font-weight: 500; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--taupe); padding: 10px 10px 10px 0; border-bottom: 1px solid var(--encre); }
+table.budget td { padding: 13px 10px 13px 0; border-bottom: 1px solid var(--ligne); vertical-align: top; }
+table.budget .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.budget .lot { font-size: 15.5px; color: var(--encre); }
+table.budget small { display: block; font-size: 12.5px; color: var(--taupe); margin-top: 2px; }
+table.budget tfoot td { font-weight: 500; border-bottom: 0; border-top: 1px solid var(--encre); }
+.b-barre { width: 120px; height: 8px; background: var(--avenir-fond); border: 1px solid var(--ligne); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.b-pc { font-size: 12.5px; color: var(--taupe); }
+.b-type { font-size: 12.5px; color: var(--taupe); font-style: italic; }
+.b-paie { margin-top: 26px; padding: 16px 18px; background: var(--or-doux); border-left: 3px solid var(--or); font-size: 15px; }
+.b-note { margin-top: 12px; font-size: 13px; color: var(--taupe); }
+</style>
+  <section id="budget">
+    <div class="s-tete"><h2>Budget</h2><p>Mis à jour le lundi 30 novembre. Montants avant taxes.</p></div>
+    <div class="b-chiffres">
+      <div><b>581 429,24 $</b><span>Contrats accordés</span></div>
+      <div><b>255 423,11 $</b><span>Facturé à ce jour</span></div>
+      <div><b>326 006,13 $</b><span>Reste à facturer</span></div>
+    </div>
+    <div class="b-total" role="img" aria-label="44 % du budget accordé est facturé"><i style="width:44%"></i></div>
+    <p class="b-legende">44 % des contrats accordés est facturé. Chaque montant comprend le prix du sous-traitant et les honoraires de 12,5 % prévus au contrat.</p>
+    <div class="defile"><table class="budget">
+      <thead><tr><th>Lot</th><th class="n">Budget</th><th class="n">Facturé</th><th class="n">Reste</th><th>Avancement</th></tr></thead>
+      <tbody><tr><td><span class="lot">Plomberie et gaz</span><small>ACGM Services · Soumission SOU059554 acceptée le 27 octobre</small></td><td class="n">172 867,05 $</td><td class="n">42 750,00 $</td><td class="n">130 117,05 $</td><td><span class="b-pc">25 % facturé</span><div class="b-barre"><i style="width:25%"></i></div></td></tr><tr><td><span class="lot">Toiture</span><small>Toitures Martin Lafleur · Soumission TMLQU-01276; puits de lumière et trappe d&#x27;accès en supplément, à chiffrer</small></td><td class="n">144 900,00 $</td><td class="n">43 470,00 $</td><td class="n">101 430,00 $</td><td><span class="b-pc">30 % facturé</span><div class="b-barre"><i style="width:30%"></i></div></td></tr><tr><td><span class="lot">Solaire et batteries</span><small>Raycom Électrique · 30 panneaux, 2 Powerwall 3</small></td><td class="n">74 034,79 $</td><td class="n">37 017,39 $</td><td class="n">37 017,40 $</td><td><span class="b-pc">50 % facturé</span><div class="b-barre"><i style="width:50%"></i></div></td></tr><tr><td><span class="lot">Ascenseur</span><small>Savaria · Eclipse, une porte</small></td><td class="n">48 937,50 $</td><td class="n">7 340,63 $</td><td class="n">41 596,87 $</td><td><span class="b-pc">15 % facturé</span><div class="b-barre"><i style="width:15%"></i></div></td></tr><tr><td><span class="lot">Architecte (plans et permis)</span><small>Jean-Pierre Lagacé, architecte · Mandat de plans et de permis</small></td><td class="n">13 500,00 $</td><td class="n">3 375,00 $</td><td class="n">10 125,00 $</td><td><span class="b-pc">25 % facturé</span><div class="b-barre"><i style="width:25%"></i></div></td></tr><tr><td><span class="lot">Design intérieur et rendus</span><small>Unreal Studios · 6 000 $ US, converti au taux du dépôt payé</small></td><td class="n">9 533,02 $</td><td class="n">3 813,21 $</td><td class="n">5 719,81 $</td><td><span class="b-pc">40 % facturé</span><div class="b-barre"><i style="width:40%"></i></div></td></tr><tr><td><span class="lot">Électricité</span><small>Les Entreprises Électriques GPE · Travail à l&#x27;heure, facturé chaque semaine</small></td><td class="n"><span class="b-type">À l'heure</span></td><td class="n">33 018,16 $</td><td class="n">—</td><td><span class="b-pc">Selon les heures faites</span></td></tr><tr><td><span class="lot">Béton (sciage et excavation)</span><small>Maçonnerie Manas · Travaux faits</small></td><td class="n">8 100,00 $</td><td class="n">8 100,00 $</td><td class="n">—</td><td><span class="b-pc">100 % facturé</span><div class="b-barre"><i style="width:100%"></i></div></td></tr><tr><td><span class="lot">Démolition et ouverture du bâtiment</span><small>Groupe Metcalf · 10 août au 31 octobre, 1 243,75 heures au coût réel (forfait de la facture 001 ajusté par la facture 011)</small></td><td class="n">43 766,28 $</td><td class="n">43 766,28 $</td><td class="n">—</td><td><span class="b-pc">100 % facturé</span><div class="b-barre"><i style="width:100%"></i></div></td></tr><tr><td><span class="lot">Nettoyage et préparation</span><small>Groupe Metcalf · 1er au 25 novembre, 56 heures au coût réel</small></td><td class="n">1 853,28 $</td><td class="n">1 853,28 $</td><td class="n">—</td><td><span class="b-pc">100 % facturé</span><div class="b-barre"><i style="width:100%"></i></div></td></tr><tr><td><span class="lot">Conteneurs</span><small>Groupe Metcalf · Prix fixe</small></td><td class="n">10 000,00 $</td><td class="n">10 000,00 $</td><td class="n">—</td><td><span class="b-pc">100 % facturé</span><div class="b-barre"><i style="width:100%"></i></div></td></tr><tr><td><span class="lot">Relevé et plans de l&#x27;existant</span><small>Uniq Dimensions</small></td><td class="n">7 557,35 $</td><td class="n">7 557,35 $</td><td class="n">—</td><td><span class="b-pc">100 % facturé</span><div class="b-barre"><i style="width:100%"></i></div></td></tr><tr><td><span class="lot">Assurance chantier</span><small>Lepelco (police SOP-9452) · 10 août 2026 au 10 février 2027</small></td><td class="n">13 361,81 $</td><td class="n">13 361,81 $</td><td class="n">—</td><td><span class="b-pc">100 % facturé</span><div class="b-barre"><i style="width:100%"></i></div></td></tr><tr><td><span class="lot">Chauffage et climatisation</span><small>À choisir · En attente de ton choix de système</small></td><td class="n"><span class="b-type">À venir</span></td><td class="n">—</td><td class="n">—</td><td><span class="b-pc">Pas encore accordé</span></td></tr></tbody>
+      <tfoot><tr><td>Total</td><td class="n">581 429,24 $</td><td class="n">255 423,11 $</td><td class="n">326 006,13 $</td><td></td></tr></tfoot>
+    </table></div>
+    <p class="b-paie">Tu as payé <b>222 984,98 $</b> à ce jour, taxes incluses. Solde à payer aujourd'hui : <b>68 686,80 $</b>, taxes incluses.</p>
+    <p class="b-note">Le budget s'ajuste à chaque nouvelle facture et à chaque contrat accordé. Les travaux à l'heure et les suppléments s'ajoutent à mesure.</p>
   </section>
   <section id="journal">
     <div class="s-tete"><h2>Journal du chantier</h2><p>Chaque entrée repose sur un rapport, une photo ou un constat au chantier.</p></div>
