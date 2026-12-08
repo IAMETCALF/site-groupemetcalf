@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Port de Mer · Les unités</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--noir:#0b0b0c;--nuit:#121214;--carte:#19191c;--ligne:#2b2924;--txt:#f1ebdf;--doux:#aaa192;--or:#d6bd84;--or-fort:#f0d99e;
+ --fait:#d6bd84;--presque:#6fcbd2;--encours:#d99a4e;--papier:#fbf8f2;--encre:#1b1a17;
+ --titre:"Cormorant Garamond","Iowan Old Style",Georgia,serif;--texte:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--noir);color:var(--txt);font:300 16px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--titre);font-weight:500;margin:0;text-wrap:balance}p{margin:0}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.gout{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.bandeau .gout{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.marque{font-family:var(--titre);font-size:22px;letter-spacing:.32em;color:var(--or)}
+.marque small{display:block;font-family:var(--texte);font-size:10.5px;letter-spacing:.28em;color:var(--txt);opacity:.7;margin-top:2px}
+.espace{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;text-align:right}
+.hero{position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 72% 62%,rgba(214,189,132,.13),transparent 62%),var(--noir)}
+.hero .gout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:20px;align-items:center;padding-block:26px 10px}
+.sur{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;font-weight:400;margin:14px 0 14px}
+.hero .st{font-size:19px;color:var(--doux);max-width:36ch}
+.hero .mot{margin-top:20px;font-size:15.5px;color:var(--doux);max-width:44ch}
+.chiffres{display:flex;flex-wrap:wrap;gap:30px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(214,189,132,.28)}
+.chiffres b{display:block;font-family:var(--titre);font-size:42px;font-weight:500;color:var(--or);line-height:1;font-variant-numeric:tabular-nums}
+.chiffres span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
+/* la maquette */
+.scene{position:relative;height:clamp(400px,46vw,580px);perspective:1500px;perspective-origin:50% 38%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.scene.prise{cursor:grabbing}
+.monde{position:absolute;left:50%;top:86%;width:0;height:0;transform-style:preserve-3d;transform:scale(var(--ech,1)) rotateX(var(--rx,-13deg)) rotateY(var(--ry,-30deg))}
+.bloc,.bloc>div{position:absolute;transform-style:preserve-3d}
+.face{background-color:#151517;border:1px solid rgba(214,189,132,.34);backface-visibility:hidden;
+ background-image:repeating-linear-gradient(90deg,rgba(214,189,132,.11) 0 1px,transparent 1px var(--cw)),repeating-linear-gradient(0deg,rgba(214,189,132,.11) 0 1px,transparent 1px var(--ch))}
+.face.cote{background-color:#0f0f11;filter:brightness(.8)}
+.face.toit{background:linear-gradient(135deg,#232326,#101012);background-image:none}
+.face.av{display:grid;grid-template-columns:repeat(var(--col),var(--cw));grid-auto-rows:var(--ch)}
+.sol{position:absolute;width:1100px;height:760px;left:-550px;top:-380px;transform:rotateX(90deg);
+ background:radial-gradient(closest-side,rgba(214,189,132,.20),rgba(214,189,132,.05) 55%,transparent 72%),
+ repeating-linear-gradient(90deg,rgba(214,189,132,.07) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,rgba(214,189,132,.07) 0 1px,transparent 1px 44px);
+ -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 78%);mask-image:radial-gradient(closest-side,#000 40%,transparent 78%)}
+.u{display:block;position:relative;margin:1px;border-radius:1px;outline-offset:2px}
+.u.fait{background:linear-gradient(180deg,var(--or-fort),#b8944d);box-shadow:0 0 10px 2px rgba(240,217,158,.75),0 0 26px 6px rgba(214,189,132,.35);animation:lueur 3.6s ease-in-out infinite}
+.u.presque{background:var(--presque);box-shadow:0 0 9px 2px rgba(111,203,210,.6)}
+.u.encours{background:rgba(217,154,78,.55);box-shadow:0 0 6px 1px rgba(217,154,78,.35)}
+.u.avenir{background:rgba(170,161,146,.28)}
+.u:hover,.u:focus-visible{background:#fff;box-shadow:0 0 14px 4px #fff;animation:none;z-index:2}
+@keyframes lueur{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+.etq{position:absolute;font-family:var(--titre);color:var(--or);letter-spacing:.2em;font-size:15px;white-space:nowrap;text-align:center;left:-40px;right:-40px;top:-46px}
+.etq small{display:block;font-family:var(--texte);font-size:9px;letter-spacing:.22em;color:var(--doux);text-transform:uppercase;margin-top:-2px}
+.niv{position:absolute;right:calc(100% + 6px);font-size:8.5px;line-height:var(--ch);color:var(--doux);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.bulle{position:fixed;z-index:30;pointer-events:none;background:rgba(11,11,12,.94);border:1px solid var(--or);padding:7px 12px 8px;font-size:13px;transform:translate(-50%,calc(-100% - 14px));white-space:nowrap}
+.bulle b{font-family:var(--titre);font-size:19px;font-weight:500;color:var(--or);display:block;line-height:1.1}
+.legende{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--doux);padding:0 0 26px}
+.legende i{display:inline-block;width:11px;height:11px;margin-right:8px;vertical-align:-1px}
+.legende .geste{flex-basis:100%;text-align:center;text-transform:none;letter-spacing:.02em;font-size:13px;opacity:.8}
+/* sections */
+.sec{padding-block:54px 20px}.sec>.gout>h2{font-size:clamp(30px,3.6vw,44px);font-weight:400}
+.sec .aide{color:var(--doux);margin-top:6px;max-width:68ch}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:28px;perspective:1400px}
+.carte{position:relative;display:block;text-decoration:none;background:var(--carte);border:1px solid var(--ligne);transform-style:preserve-3d;
+ transition:transform .18s ease-out,border-color .2s,box-shadow .2s;transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));will-change:transform}
+.carte:hover,.carte:focus-visible{border-color:var(--or);box-shadow:0 26px 50px -18px rgba(0,0,0,.9),0 0 0 1px rgba(214,189,132,.25)}
+.carte .img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0e0e10}
+.carte .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.carte:hover .img img{transform:scale(1.05)}
+.carte .img.surplan{background:var(--papier)}.carte .img.surplan img{object-fit:contain;padding:10px;mix-blend-mode:multiply}
+.carte .img::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 38%);opacity:0;transition:opacity .25s}
+.carte:hover .img::after{opacity:1}
+.carte .nb{position:absolute;right:10px;bottom:10px;background:rgba(11,11,12,.82);padding:3px 10px;font-size:12px;letter-spacing:.08em;border:1px solid rgba(214,189,132,.4)}
+.carte .corps{padding:14px 16px 16px;transform:translateZ(18px)}
+.carte .num{font-family:var(--titre);font-size:30px;line-height:1.05}.carte .num small{font-family:var(--texte);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--doux);margin-right:8px}
+.carte .det{font-size:13.5px;color:var(--doux);margin-top:3px}
+.pas{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:2px 9px;border:1px solid currentColor;margin-top:10px}
+.pas.fait{color:var(--fait)}.pas.presque{color:var(--presque)}.pas.encours{color:var(--encours)}.pas.avenir{color:var(--doux)}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:22px}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-decoration:none;border:1px solid var(--ligne);padding:12px 14px;background:var(--nuit);transition:border-color .2s}
+.ligne:hover{border-color:var(--or)}.ligne b{font-family:var(--titre);font-size:23px;font-weight:500}.ligne span{font-size:12.5px;color:var(--doux);text-align:right}
+footer{margin-top:60px;border-top:1px solid var(--ligne);color:var(--doux);font-size:13.5px}footer .gout{padding-block:26px 40px;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+/* la fiche d'une unité */
+.fiche{position:fixed;inset:0;z-index:20;background:var(--noir);overflow-y:auto;overscroll-behavior:contain}
+@keyframes monte{from{opacity:.2}to{opacity:1}}
+.fiche>.gout{animation:monte .3s ease}
+.fiche .haut{position:sticky;top:0;z-index:3;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+.fiche .haut .gout{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ligne);padding:8px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s}
+.btn:hover{border-color:var(--or);color:var(--or)}
+.nav{display:flex;gap:8px}
+.entete{padding-block:34px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.entete h2{font-size:clamp(46px,7vw,92px);line-height:.95;font-weight:400}
+.entete h2 small{display:block;font-family:var(--texte);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.faits{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px;color:var(--doux);font-size:15px}.faits b{color:var(--txt);font-weight:400}
+.note{margin-top:10px;color:var(--doux);max-width:70ch}
+.bloc2{margin-top:36px}.bloc2 h3{font-size:28px;font-weight:400;margin-bottom:4px}.bloc2 .aide{color:var(--doux);font-size:14px;max-width:80ch}
+.plan{margin-top:16px;background:var(--papier);padding:clamp(10px,2vw,24px);cursor:zoom-in;position:relative;border:1px solid rgba(214,189,132,.4)}
+.plan img{width:100%;mix-blend-mode:multiply}
+.plan .loupe{position:absolute;right:12px;top:12px;background:var(--encre);color:var(--papier);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px}
+.piece{margin-top:26px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--or);display:flex;align-items:center;gap:14px}
+.piece::after{content:"";flex:1;height:1px;background:var(--ligne)}
+.mur{columns:3 300px;column-gap:14px;margin-top:14px}
+.mur button{display:block;width:100%;margin:0 0 14px;break-inside:avoid;position:relative;overflow:hidden;background:#0e0e10;cursor:zoom-in;border:1px solid transparent;transition:border-color .2s}
+.mur button:hover{border-color:var(--or)}.mur img{width:100%;height:auto;transition:transform .5s ease}.mur button:hover img{transform:scale(1.03)}
+.mur span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:13px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.vide{margin-top:16px;border:1px dashed var(--ligne);padding:26px;color:var(--doux);text-align:center}
+.fiche .bas{padding-block:40px 60px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* la visionneuse */
+.vis{position:fixed;inset:0;z-index:40;background:rgba(5,5,6,.97);display:grid;grid-template-rows:auto minmax(0,1fr) auto;touch-action:none}
+.vis .barre{display:flex;justify-content:space-between;align-items:center;padding:12px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));font-size:13px;letter-spacing:.1em;color:var(--doux)}
+.vis .zone{position:relative;display:grid;place-items:center;min-height:0;overflow:auto}
+.vis .zone img{max-width:100%;max-height:100%;object-fit:contain;animation:monte .25s ease}
+.vis.plein .zone{place-items:start;background:var(--papier)}.vis.plein .zone img{max-width:none;max-height:none;width:max(100%,1500px);mix-blend-mode:multiply}
+.vis .leg{padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14.5px;min-height:44px}
+.vis .fl{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border:1px solid rgba(214,189,132,.5);background:rgba(11,11,12,.6);font-size:22px;z-index:2}
+.vis .fl:hover{background:var(--or);color:var(--noir)}.vis .fl.g{left:12px}.vis .fl.d{right:12px}
+@media (max-width:860px){.hero .gout{grid-template-columns:minmax(0,1fr)}.scene{height:400px;order:2}.entete{grid-template-columns:1fr}.vis .fl{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.u.fait{animation:none}.fiche>.gout,.vis .zone img{animation:none}.carte{transition:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="bandeau"><div class="gout"><div class="marque">GROUPE METCALF<small>GESTION IMMOBILIÈRE</small></div><div class="espace">Espace client<br>Port de Mer</div></div></div>
+<header class="hero"><div class="gout">
+ <div><p class="sur">Les unités, une à une</p><h1>Port de Mer</h1><p class="st">Les appartements rénovés des bâtiments 101 et 99</p><p class="mot">Chaque case allumée de la maquette est une unité. Ouvrez-la pour voir le plan de l&#x27;appartement, les mesures de chaque pièce et les photos prises sur place.</p>
+  <div class="chiffres" id="chiffres"></div></div>
+ <div><div class="scene" id="scene" aria-label="Maquette des bâtiments : chaque case allumée est une unité"><div class="monde" id="monde"><div class="sol"></div></div></div>
+  <div class="legende"><span><i style="background:var(--fait)"></i>Terminée</span><span><i style="background:var(--presque)"></i>Presque prête</span><span><i style="background:var(--encours)"></i>En cours</span>
+  <span class="geste">Faites tourner la maquette, puis touchez une unité allumée.</span></div></div>
+</div></header>
+<main>
+ <section class="sec" id="terminees"><div class="gout"><h2>Les unités terminées</h2><p class="aide">Pour chaque unité : le plan de l'appartement avec les mesures de chaque pièce, et les photos prises sur place.</p><div class="grille" id="grille"></div></div></section>
+ <section class="sec" id="suite"><div class="gout"><h2>Les prochaines</h2><p class="aide">Les unités en travaux. Le plan est déjà consultable; les photos s'ajoutent quand l'unité est terminée.</p><div class="liste" id="liste"></div></div></section>
+</main>
+<footer><div class="gout"><span>Groupe Metcalf inc. · info@groupemetcalf.com</span><span>Mise à jour : 8 décembre 2026</span></div></footer>
+<div class="bulle" id="bulle" hidden></div>
+<section class="fiche" id="fiche" hidden aria-live="polite"></section>
+<div class="vis" id="vis" hidden><div class="barre"><span id="vcpt"></span><button class="btn" id="vfermer">Fermer ✕</button></div>
+ <div class="zone" id="vzone"><button class="fl g" id="vprec" aria-label="Photo précédente">‹</button><img id="vimg" alt=""><button class="fl d" id="vsuiv" aria-label="Photo suivante">›</button></div><div class="leg" id="vleg"></div></div>
+<script>
+const D={"titre":"Port de Mer","bat":{"101":{"nom":"101","sous":"place Charles-Le Moyne","col":23,"cw":15,"bas":3,"haut":26,"prof":48,"z":0},"99":{"nom":"99","sous":"place Charles-Le Moyne","col":5,"cw":17,"bas":3,"haut":29,"prof":85,"z":10}},"plans":{"101-g5":{"f":"101-grand-5-1093.png","n":"Grand 5½","s":1093},"101-g4a":{"f":"101-grand-4-1052-a.png","n":"Grand 4½","s":1052},"101-g4b":{"f":"101-grand-4-1052-b.png","n":"Grand 4½","s":1052},"101-p4a":{"f":"101-petit-4-973-a.png","n":"Petit 4½","s":973},"101-p4b":{"f":"101-petit-4-973-b.png","n":"Petit 4½","s":973},"101-g3":{"f":"101-grand-3-808.png","n":"Grand 3½","s":808},"101-tg5":{"f":"101-tres-grand-5-1174.png","n":"Très grand 5½","s":1174},"99-g3":{"f":"99-grand-3-683.png","n":"Grand 3½","s":683},"99-p3":{"f":"99-petit-3-602.png","n":"Petit 3½","s":602},"99-p4":{"f":"99-petit-4-924.png","n":"Petit 4½","s":924}},"unites":[{"u":"515","b":"101","t":"Grand 5½","s":1093,"e":"fait","n":"Terminée; vérification de qualité faite.","pl":"101-g5","mi":true,"ph":[{"f":"515-01.jpg","p":"Passage","l":"","w":420,"h":560},{"f":"515-02.jpg","p":"Passage","l":"Plancher et plinthes","w":315,"h":560}]},{"u":"711","b":"101","t":"Grand 4½","s":1052,"e":"fait","n":"Travaux terminés; cornière d'aluminium posée sur la première marche de l'escalier le 3 décembre.","pl":"101-g4a","mi":false,"ph":[{"f":"711-01.jpg","p":"Couloir et escalier","l":"","w":315,"h":560}]},{"u":"720","b":"101","t":"Grand 5½","s":1093,"e":"fait","n":"Terminée et remise le 9 novembre.","pl":"101-g5","mi":false,"ph":[]},{"u":"1620","b":"101","t":"Grand 5½","s":1093,"e":"fait","n":"Terminée et remise le 9 novembre.","pl":"101-g5","mi":false,"ph":[]},{"u":"1802","b":"101","t":"Grand 4½","s":1052,"e":"fait","n":"Travaux terminés.","pl":"101-g4b","mi":false,"ph":[]},{"u":"1803","b":"101","t":"Petit 4½","s":973,"e":"fait","n":"Travaux terminés; portes posées, quart-de-rond et retouches de finition faits les 2 et 3 décembre.","pl":"101-p4b","mi":false,"ph":[{"f":"1803-01.jpg","p":"Salon","l":"","w":420,"h":560}]},{"u":"1808","b":"101","t":"Petit 4½","s":973,"e":"fait","n":"Travaux terminés; portes de garde-robe installées le 1er décembre.","pl":"101-p4a","mi":false,"ph":[{"f":"1808-01.jpg","p":"Garde-robe","l":"Portes neuves","w":420,"h":560}]},{"u":"1818","b":"101","t":"Grand 5½","s":1093,"e":"fait","n":"Terminée; vérification de qualité faite; porte de placard, quart-de-rond et retouches finis le 2 décembre.","pl":"101-g5","mi":false,"ph":[]},{"u":"2001","b":"101","t":"Grand 4½","s":1052,"e":"fait","n":"Terminée et remise le 9 novembre.","pl":"101-g4a","mi":false,"ph":[]},{"u":"2002","b":"101","t":"Grand 4½","s":1052,"e":"fait","n":"Terminée; vérification de qualité faite.","pl":"101-g4b","mi":false,"ph":[]},{"u":"2008","b":"101","t":"Petit 4½","s":973,"e":"fait","n":"Travaux terminés.","pl":"101-p4a","mi":false,"ph":[{"f":"2008-01.jpg","p":"Salon","l":"","w":420,"h":560},{"f":"2008-02.jpg","p":"Escalier et entrée","l":"","w":420,"h":560}]},{"u":"2301","b":"101","t":"Grand 4½","s":1052,"e":"fait","n":"Terminée; vérification de qualité faite.","pl":"101-g4a","mi":false,"ph":[{"f":"2301-01.jpg","p":"Chambre","l":"","w":259,"h":560},{"f":"2301-02.jpg","p":"Garde-robe","l":"Portes pliantes neuves","w":420,"h":560}]},{"u":"2605","b":"101","t":"Petit 4½","s":973,"e":"fait","n":"Terminée et remise le 9 novembre.","pl":"101-p4b","mi":false,"ph":[]},{"u":"2609","b":"101","t":"Grand 5½","s":1093,"e":"fait","n":"Travaux terminés.","pl":"101-g5","mi":false,"ph":[{"f":"2609-01.jpg","p":"Chambre","l":"","w":315,"h":560},{"f":"2609-02.jpg","p":"Chambre","l":"Chambre et garde-robes","w":315,"h":560}]},{"u":"2621","b":"101","t":"Grand 4½","s":1052,"e":"fait","n":"Travaux terminés.","pl":"101-g4b","mi":false,"ph":[{"f":"2621-01.jpg","p":"Chambre","l":"","w":315,"h":560},{"f":"2621-02.jpg","p":"Chambre","l":"Chambre et couloir","w":315,"h":560}]},{"u":"305","b":"101","t":"Grand 4½","s":1052,"e":"presque","n":"","pl":"101-g4a","mi":false,"ph":[]},{"u":"306","b":"101","t":"Grand 4½","s":1052,"e":"presque","n":"","pl":"101-g4b","mi":false,"ph":[]},{"u":"2111","b":"101","t":"Grand 3½","s":808,"e":"presque","n":"","pl":"101-g3","mi":false,"ph":[]},{"u":"1417","b":"101","t":"Très grand 5½","s":1174,"e":"encours","n":"","pl":"101-tg5","mi":false,"ph":[]},{"u":"1819","b":"101","t":"Petit 4½","s":973,"e":"encours","n":"","pl":"101-p4a","mi":false,"ph":[]},{"u":"2004","b":"101","t":"Grand 5½","s":1093,"e":"encours","n":"","pl":"101-g5","mi":true,"ph":[]},{"u":"402","b":"99","t":"Petit 3½","s":602,"e":"encours","n":"","pl":"99-p3","mi":true,"ph":[]},{"u":"503","b":"99","t":"Grand 3½","s":683,"e":"encours","n":"","pl":"99-g3","mi":true,"ph":[]},{"u":"1003","b":"99","t":"Grand 3½","s":683,"e":"encours","n":"","pl":"99-g3","mi":true,"ph":[]},{"u":"1205","b":"99","t":"Petit 3½","s":602,"e":"encours","n":"","pl":"99-p3","mi":false,"ph":[]},{"u":"1501","b":"99","t":"Grand 3½","s":683,"e":"encours","n":"","pl":"99-g3","mi":false,"ph":[]},{"u":"2303","b":"99","t":"Petit 4½","s":924,"e":"encours","n":"","pl":"99-p4","mi":false,"ph":[]},{"u":"2501","b":"99","t":"Grand 3½","s":683,"e":"encours","n":"","pl":"99-g3","mi":false,"ph":[]}],"maj":"2026-12-08"};
+const E={fait:"Terminée",presque:"Presque prête",encours:"En cours",avenir:"À venir"};
+const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const etage=u=>Math.floor(+u.u/100),ord=n=>n+(n===1?"er":"e");
+const detail=u=>[u.t,u.s?u.s.toLocaleString("fr-CA")+" pi²":"",ord(etage(u))+" étage"].filter(Boolean).join(" · ");
+const parU={};D.unites.forEach(u=>parU[u.b+"-"+u.u]=u);
+const cle=u=>"u-"+u.b+"-"+u.u;
+const finies=D.unites.filter(u=>u.e==="fait"),autres=D.unites.filter(u=>u.e!=="fait");
+/* chiffres */
+$("#chiffres").innerHTML=[[finies.length,"unités terminées"],[D.unites.reduce((a,u)=>a+u.ph.length,0),"photos"],[Object.keys(D.plans).length,"plans d'appartement"]].map(x=>"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("");
+/* la maquette en trois dimensions */
+(function(){
+ const monde=$("#monde"),scene=$("#scene"),CH=13;
+ const noms=Object.keys(D.bat);let x0=0;const larg=noms.map(n=>D.bat[n].col*D.bat[n].cw),tot=larg.reduce((a,b)=>a+b,0)+70*(noms.length-1);
+ noms.forEach((n,i)=>{const b=D.bat[n],w=b.col*b.cw,h=(b.haut-b.bas+1)*CH,d=b.prof,x=-tot/2+x0+w/2;x0+=w+70;
+  const bloc=el("div","bloc");bloc.style.cssText="left:"+(x-w/2)+"px;top:"+(-h)+"px;width:"+w+"px;height:"+h+"px;transform:translateZ("+(b.z||0)+"px);--cw:"+b.cw+"px;--ch:"+CH+"px;--col:"+b.col;
+  const face=(c,css)=>{const f=el("div","face "+c);f.style.cssText=css;bloc.appendChild(f);return f};
+  const av=face("av","width:"+w+"px;height:"+h+"px;transform:translateZ("+d/2+"px)");
+  face("cote","width:"+w+"px;height:"+h+"px;transform:rotateY(180deg) translateZ("+d/2+"px)");
+  face("cote","width:"+d+"px;height:"+h+"px;left:"+(w-d)/2+"px;transform:rotateY(90deg) translateZ("+w/2+"px)");
+  face("cote","width:"+d+"px;height:"+h+"px;left:"+(w-d)/2+"px;transform:rotateY(-90deg) translateZ("+w/2+"px)");
+  face("toit","width:"+w+"px;height:"+d+"px;top:"+(h-d)/2+"px;transform:rotateX(90deg) translateZ("+h/2+"px)");
+  const etq=el("div","etq",esc(b.nom)+"<small>"+esc(b.sous||"")+"</small>");etq.style.transform="translateZ("+d/2+"px)";bloc.appendChild(etq);
+  const niveaux={};
+  D.unites.filter(u=>u.b===n).forEach((u,k)=>{const a=el("a","u "+u.e);a.href="#"+cle(u);a.dataset.k=u.b+"-"+u.u;
+   const col=Math.min(b.col,Math.max(1,+u.u%100)),rang=b.haut-etage(u)+1;a.style.cssText="grid-column:"+col+";grid-row:"+rang+";animation-delay:"+(k%7)*-.5+"s";
+   a.setAttribute("aria-label","Unité "+u.u+", "+E[u.e]);av.appendChild(a);niveaux[etage(u)]=rang});
+  Object.keys(niveaux).forEach(e=>{const s=el("span","niv",e);s.style.cssText="top:"+((niveaux[e]-1)*CH)+"px;transform:translateZ("+d/2+"px)";bloc.appendChild(s)});
+  monde.appendChild(bloc)});
+ let ry=-30,rx=-13,libre=true,prise=null,t0=performance.now();
+ const calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const poser=()=>{monde.style.setProperty("--ry",ry+"deg");monde.style.setProperty("--rx",rx+"deg")};
+ const echelle=()=>monde.style.setProperty("--ech",Math.min(1.3,scene.clientWidth/(tot+60)));
+ echelle();addEventListener("resize",echelle);poser();
+ function tic(t){if(libre&&!calme){ry=-28+15*Math.sin((t-t0)/5200);rx=-13+2*Math.sin((t-t0)/7300);poser()}requestAnimationFrame(tic)}requestAnimationFrame(tic);
+ scene.addEventListener("pointerdown",e=>{prise={x:e.clientX,y:e.clientY,ry,rx,bouge:false};libre=false});
+ addEventListener("pointermove",e=>{if(!prise)return;const dx=e.clientX-prise.x,dy=e.clientY-prise.y;if(Math.abs(dx)+Math.abs(dy)>6){prise.bouge=true;scene.classList.add("prise")}
+  ry=Math.max(-78,Math.min(40,prise.ry+dx*.35));rx=Math.max(-34,Math.min(-3,prise.rx-dy*.18));poser()});
+ addEventListener("pointerup",()=>{if(prise&&prise.bouge)scene.dataset.glisse="1";prise=null;scene.classList.remove("prise")});
+ scene.addEventListener("click",e=>{if(scene.dataset.glisse){e.preventDefault();delete scene.dataset.glisse}},true);
+ const bulle=$("#bulle");
+ scene.addEventListener("pointerover",e=>{const a=e.target.closest(".u");if(!a)return;const u=parU[a.dataset.k];bulle.innerHTML="<b>Unité "+esc(u.u)+"</b>"+esc(detail(u))+" · "+E[u.e];bulle.hidden=false;
+  const r=a.getBoundingClientRect();bulle.style.left=(r.left+r.width/2)+"px";bulle.style.top=r.top+"px"});
+ scene.addEventListener("pointerout",e=>{if(e.target.closest(".u"))bulle.hidden=true});
+})();
+/* les cartes */
+function carte(u){const a=el("a","carte");a.href="#"+cle(u);const p=u.ph[0],pl=D.plans[u.pl];
+ a.innerHTML=(p?'<div class="img"><img loading="lazy" src="photos/v/'+esc(p.f)+'" alt="Unité '+esc(u.u)+'"><span class="nb">'+u.ph.length+" photo"+(u.ph.length>1?"s":"")+"</span></div>"
+  :pl?'<div class="img surplan"><img loading="lazy" src="plans/'+esc(pl.f)+'" alt="Plan de l\'unité '+esc(u.u)+'"><span class="nb">Plan</span></div>':'<div class="img"></div>')
+  +'<div class="corps"><div class="num"><small>Unité</small>'+esc(u.u)+'</div><div class="det">'+esc(detail(u))+" · bât. "+esc(u.b)+'</div><span class="pas '+u.e+'">'+E[u.e]+"</span></div>";
+ a.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=a.getBoundingClientRect();a.style.setProperty("--ty",((e.clientX-r.left)/r.width-.5)*9+"deg");a.style.setProperty("--tx",(.5-(e.clientY-r.top)/r.height)*9+"deg")});
+ a.addEventListener("pointerleave",()=>{a.style.setProperty("--ty","0deg");a.style.setProperty("--tx","0deg")});return a}
+finies.slice().sort((a,b)=>b.ph.length-a.ph.length||+a.u-+b.u).forEach(u=>$("#grille").appendChild(carte(u)));
+autres.forEach(u=>{const a=el("a","ligne","<b>"+esc(u.u)+"</b><span>"+esc(u.t)+"<br>"+E[u.e]+" · bât. "+esc(u.b)+"</span>");a.href="#"+cle(u);$("#liste").appendChild(a)});
+if(!autres.length)$("#suite").hidden=true;
+/* la fiche d'une unité */
+const fiche=$("#fiche");let courant=null,galerie=[];
+function ouvrir(u){courant=u;const pl=D.plans[u.pl],ordre=finies.concat(autres),i=ordre.indexOf(u),prec=ordre[(i-1+ordre.length)%ordre.length],suiv=ordre[(i+1)%ordre.length];
+ galerie=u.ph.map(p=>({src:"photos/"+p.f,leg:[p.p,p.l].filter(Boolean).join(" · ")}));
+ let h='<div class="haut"><div class="gout"><a class="btn" href="#">‹ Toutes les unités</a><div class="nav"><a class="btn" href="#'+cle(prec)+'">‹ '+esc(prec.u)+'</a><a class="btn" href="#'+cle(suiv)+'">'+esc(suiv.u)+" ›</a></div></div></div><div class=\"gout\">";
+ h+='<div class="entete"><div><h2><small>Bâtiment '+esc(u.b)+" · "+esc(D.titre)+"</small>Unité "+esc(u.u)+'</h2><div class="faits">'+(u.t?"<span><b>"+esc(u.t)+"</b></span>":"")+(u.s?"<span><b>"+u.s.toLocaleString("fr-CA")+"</b> pi²</span>":"")+"<span><b>"+ord(etage(u))+"</b> étage</span><span><b>"+u.ph.length+"</b> photo"+(u.ph.length>1?"s":"")+"</span></div>"+(u.n?'<p class="note">'+esc(u.n)+"</p>":"")+'</div><span class="pas '+u.e+'">'+E[u.e]+"</span></div>";
+ if(pl)h+='<div class="bloc2"><h3>Le plan et les mesures</h3><p class="aide">'+(u.mi?"Plan du type « "+esc(pl.n)+" » : la disposition de cette unité peut être inversée (en miroir). ":"")+"Plan d'origine de l'immeuble : les mesures sont à confirmer sur place avant de commander.</p>"+'<div class="plan" id="plan" role="button" tabindex="0"><span class="loupe">Agrandir</span><img src="plans/'+esc(pl.f)+'" alt="Plan de l\'appartement, '+esc(pl.n)+'"></div></div>';
+ h+='<div class="bloc2"><h3>Les photos</h3>';
+ if(!u.ph.length)h+='<div class="vide">'+(u.e==="fait"?"Les photos de cette unité s'ajoutent à la prochaine tournée.":"Les photos s'ajoutent quand l'unité est terminée.")+"</div>";
+ else{const groupes=[];u.ph.forEach((p,k)=>{const g=groupes.find(x=>x.p===p.p)||(groupes.push({p:p.p,l:[]}),groupes[groupes.length-1]);g.l.push([p,k])});
+  groupes.forEach(g=>{if(g.p&&groupes.length>1)h+='<div class="piece">'+esc(g.p)+"</div>";h+='<div class="mur">'+g.l.map(x=>'<button data-i="'+x[1]+'"><img loading="lazy" width="'+x[0].w+'" height="'+x[0].h+'" src="photos/v/'+esc(x[0].f)+'" alt="'+esc(x[0].p||"Photo de l'unité")+'">'+(x[0].l?"<span>"+esc(x[0].l)+"</span>":"")+"</button>").join("")+"</div>"})}
+ h+='</div><div class="bas"><a class="btn" href="#'+cle(prec)+'">‹ Unité '+esc(prec.u)+'</a><a class="btn" href="#">Toutes les unités</a><a class="btn" href="#'+cle(suiv)+'">Unité '+esc(suiv.u)+" ›</a></div></div>";
+ fiche.innerHTML=h;fiche.hidden=false;fiche.scrollTop=0;document.body.style.overflow="hidden";
+ const p=$("#plan");if(p){const z=()=>voir([{src:"plans/"+pl.f,leg:"Plan · "+pl.n,plein:true}],0);p.onclick=z;p.onkeydown=e=>{if(e.key==="Enter")z()}}
+ fiche.querySelectorAll(".mur button").forEach(b=>b.onclick=()=>voir(galerie,+b.dataset.i))}
+function route(){const m=/^#u-(\w+)-(\w+)$/.exec(location.hash),u=m&&parU[m[1]+"-"+m[2]];fermerVis();if(u)ouvrir(u);else{fiche.hidden=true;fiche.innerHTML="";courant=null;document.body.style.overflow=""}}
+/* la visionneuse */
+const vis=$("#vis");let vl=[],vi=0;
+function montrer(){const x=vl[vi];$("#vimg").src=x.src;$("#vleg").textContent=x.leg||"";$("#vcpt").textContent=vl.length>1?(vi+1)+" / "+vl.length:"";vis.classList.toggle("plein",!!x.plein);
+ $("#vprec").hidden=$("#vsuiv").hidden=vl.length<2;if(vl[vi+1]){new Image().src=vl[vi+1].src}}
+function voir(l,i){vl=l;vi=i;vis.hidden=false;montrer()}
+function fermerVis(){vis.hidden=true;$("#vimg").removeAttribute("src")}
+const pas=d=>{vi=(vi+d+vl.length)%vl.length;montrer()};
+$("#vfermer").onclick=fermerVis;$("#vprec").onclick=()=>pas(-1);$("#vsuiv").onclick=()=>pas(1);
+addEventListener("keydown",e=>{if(vis.hidden){if(e.key==="Escape"&&courant)location.hash="";return}if(e.key==="Escape")fermerVis();if(e.key==="ArrowLeft")pas(-1);if(e.key==="ArrowRight")pas(1)});
+let gx=null;$("#vzone").addEventListener("pointerdown",e=>{gx=e.clientX});$("#vzone").addEventListener("pointerup",e=>{if(gx==null||vl.length<2||vis.classList.contains("plein"))return;const d=e.clientX-gx;gx=null;if(Math.abs(d)>50)pas(d<0?1:-1)});
+addEventListener("hashchange",route);route();
+</script></body></html>
