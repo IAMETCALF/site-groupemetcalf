@@ -189,11 +189,34 @@ html { scroll-behavior: smooth; }
 </div></div>
 
 <nav class="index" aria-label="Sections"><div class="gout">
-  <a href="#sdb">Salles de bain</a><a href="#decisions">À décider</a><a href="#avancement">Avancement</a><a href="#budget">Budget</a><a href="#journal">Journal</a>
+  <a href="#design">Design</a><a href="#sdb">Salles de bain</a><a href="#decisions">À décider</a><a href="#avancement">Avancement</a><a href="#budget">Budget</a><a href="#journal">Journal</a>
   <a href="#photos">Photos</a><a href="#avenir">À venir</a><a href="#equipe">Équipe</a>
 </div></nav>
 
 <main class="gout">
+<style>
+/* Carnet de design : la porte d'entrée vers la page qui réunit le design (14 déc. 2026). */
+#design { padding-top: 56px; }
+.dz { background: var(--bandeau); color: var(--bandeau-txt); padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+.dz h3 { font-family: var(--titre); font-weight: 500; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; margin: 0 0 14px; color: var(--bandeau-txt); }
+.dz h3 em { font-style: italic; color: var(--bandeau-or); }
+.dz p { margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #d9d2c4; max-width: 52ch; }
+.dz a.dz-btn { display: inline-block; background: var(--bandeau-or); color: #17130c; text-decoration: none; font-weight: 600; font-size: 15px; padding: 13px 22px; letter-spacing: .02em; }
+.dz a.dz-btn:hover { background: #e6d09b; }
+.dz small { display: block; margin-top: 16px; font-size: 13px; line-height: 1.5; color: #a8a092; max-width: 52ch; }
+.dz-ch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(214, 189, 132, .28); border: 1px solid rgba(214, 189, 132, .28); }
+.dz-ch div { background: var(--bandeau); padding: 16px 14px 15px; }
+.dz-ch b { display: block; font-family: var(--titre); font-weight: 500; font-size: 40px; line-height: 1; color: var(--bandeau-or); }
+.dz-ch span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; color: #d9d2c4; }
+.dz-ch div.gros { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; }
+.dz-ch div.gros b { font-size: 64px; }
+.dz-ch div.gros span { font-family: var(--titre); font-size: 22px; margin: 0; color: var(--bandeau-txt); }
+@media (max-width: 800px) { .dz { grid-template-columns: 1fr; } }
+</style>
+  <section id="design">
+    <div class="s-tete"><h2>Le carnet de design</h2><p>Nouveau : toutes les décisions de design au même endroit</p></div>
+    <div class="dz"><div><h3>Tout le design, <em>à un seul endroit.</em></h3><p>Ton plan annoté, tes 18 fiches de meubles, les standards, les points à confirmer avant la fabrication et ce qu&#x27;il te reste à trancher. C&#x27;est maintenant la seule référence pour le design : ce qui est décidé s&#x27;y trouve, et ce qui change y est mis à jour.</p><a class="dz-btn" href="https://www.groupemetcalf.ca/suivi/zmsg8k460d1d/" target="_blank" rel="noopener">Ouvrir le carnet de design</a><small>Le carnet a sa propre adresse. Il est partagé avec Robert pour la fabrication. Ton site de suivi, lui, reste privé : il n&#x27;est partagé avec personne.</small></div><div class="dz-ch"><div class="gros"><b>17</b><span>meubles sur mesure à fabriquer</span></div><div><b>6</b><span>dressings</span></div><div><b>6</b><span>têtes de lit</span></div><div><b>2</b><span>cuisines</span></div><div><b>3</b><span>rangements</span></div><div style="grid-column: span 2"><b>3</b><span>points à trancher</span></div></div></div>
+  </section>
 <style>
 /* Salles de bain : rendus d'ambiance à valider avec le client (10 déc. 2026, Amine : « un truc wow pour qu'il puisse voir le rendu »). */
 #sdb { padding-top: 56px; }
