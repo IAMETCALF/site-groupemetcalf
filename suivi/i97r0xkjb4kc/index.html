@@ -153,7 +153,7 @@ html { scroll-behavior: smooth; }
   </div>
   <div class="bat">
 <style>
-.hero .gout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; }
+@media (min-width: 761px) { .hero .gout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; } }
 .bat { position: relative; min-width: 0; }
 .bat-cadre { position: relative; border: 1px solid rgba(214,189,132,.28); background: radial-gradient(120% 90% at 50% 40%, #1b1a17 0%, #0b0b0c 70%); }
 .bat svg { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; user-select: none; }
