@@ -183,7 +183,7 @@ const E=G.etages.map((e,i)=>{
 let ie=0,mode='marche',yaw=0,pitch=0,pos=new THREE.Vector3(),but=null,haut={x:0,z:0,h:95},vu=null;
 const touches={},joy={x:0,y:0},tactile=matchMedia('(max-width:820px)').matches;
 function etage(i,garder){
- ie=i;E.forEach((o,k)=>o.g.visible=k===i);
+ ie=i;E.forEach((o,k)=>o.g.visible=k===i);dehors.position.y=i?-(E[0].e.h+1.05):-.05;
  document.querySelectorAll('#etages button').forEach((b,k)=>b.classList.toggle('actif',k===i));
  const o=E[i],d=o.e.depart;
  if(!garder){pos.set(o.X(d[0]),5.4,o.Z(d[1]));yaw=-d[2]*Math.PI/180;pitch=0}
