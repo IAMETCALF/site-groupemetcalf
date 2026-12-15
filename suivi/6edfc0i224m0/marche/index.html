@@ -81,10 +81,10 @@ const rendu=new THREE.WebGLRenderer({canvas:$('#vue'),antialias:true});
 rendu.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xe7ded0);
 const cam=new THREE.PerspectiveCamera(70,1,.15,600);cam.rotation.order='YXZ';
-scene.add(new THREE.HemisphereLight(0xfff6e6,0x9a8f7c,.92));
-const soleil=new THREE.DirectionalLight(0xffe2b8,.5);soleil.position.set(-40,50,-10);scene.add(soleil);
+scene.add(new THREE.AmbientLight(0xffffff,.6));scene.add(new THREE.HemisphereLight(0xfffaf0,0xe2d6c2,.3));
+const soleil=new THREE.DirectionalLight(0xffe9c8,.22);soleil.position.set(-40,30,-18);scene.add(soleil);
 const dehors=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshBasicMaterial({color:0x55564f}));dehors.rotation.x=-Math.PI/2;dehors.position.set(40,-.05,40);scene.add(dehors);
-const matMur=new THREE.MeshLambertMaterial({color:0xf3ede2}),matPlaf=new THREE.MeshLambertMaterial({color:0xfaf7f1,side:THREE.DoubleSide}),
+const matMur=new THREE.MeshLambertMaterial({color:0xf3ede2}),matPlaf=new THREE.MeshBasicMaterial({color:0xf6f2ea,side:THREE.DoubleSide}),matHaut=new THREE.MeshBasicMaterial({color:0xece6da,side:THREE.DoubleSide}),
  matVitre=new THREE.MeshBasicMaterial({color:0xbfe2f2,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false});
 const aniso=rendu.capabilities.getMaxAnisotropy();
 // planchers des images d'ambiance : travertin en carreaux de 2 pi x 4 pi, chêne en planches
@@ -102,7 +102,7 @@ function texChene(){
   for(let k=0;k<26;k++){x.strokeStyle='rgba(110,74,40,'+(.05+r()*.09)+')';x.lineWidth=.6+r();const px=i*l+r()*l;x.beginPath();x.moveTo(px,0);x.lineTo(px+r()*4-2,512);x.stroke()}
   x.fillStyle='rgba(70,46,24,.5)';x.fillRect(i*l,0,1.5,512);x.fillRect(i*l,(r()*512)|0,l,1.5)}
  return c}
-function matSol(cv,W,D,pas){const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/pas,1/pas);t.anisotropy=aniso;return new THREE.MeshLambertMaterial({map:t})}
+function matSol(cv,W,D,pas){const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/pas,1/pas);t.anisotropy=aniso;return new THREE.MeshBasicMaterial({map:t})}
 const FINIS=[texTravertin(),texChene()];
 function etiquette(n,nom){
  const c=document.createElement('canvas');c.width=640;c.height=128;const x=c.getContext('2d');
@@ -130,7 +130,7 @@ const E=G.etages.map((e,i)=>{
  const pg=new THREE.ShapeGeometry(ps);pg.rotateX(-Math.PI/2);const plaf=new THREE.Mesh(pg,matPlaf);plaf.position.y=e.h;haut.add(plaf);
  (e.ouvert||[]).forEach(v=>{
   const a=X(v[0]),b=Z(v[1]),c=X(v[2]),d=Z(v[3]),hh=e.h2||9,y=e.h+hh/2;
-  [[(a+c)/2,b,c-a,0],[(a+c)/2,d,c-a,0],[a,(b+d)/2,d-b,1],[c,(b+d)/2,d-b,1]].forEach(([px,pz,l,t])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(l,hh),matPlaf);m.position.set(px,y,pz);if(t)m.rotation.y=Math.PI/2;haut.add(m)});
+  [[(a+c)/2,b,c-a,0],[(a+c)/2,d,c-a,0],[a,(b+d)/2,d-b,1],[c,(b+d)/2,d-b,1]].forEach(([px,pz,l,t])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(l,hh),matHaut);m.position.set(px,y,pz);if(t)m.rotation.y=Math.PI/2;haut.add(m)});
   const top=new THREE.Mesh(new THREE.PlaneGeometry(c-a,d-b),matPlaf);top.rotation.x=-Math.PI/2;top.position.set((a+c)/2,e.h+hh,(b+d)/2);haut.add(top);
   // garde-corps de la mezzanine, vu d'en bas
   const gc=new THREE.Mesh(new THREE.BoxGeometry(c-a,3.5,d-b),new THREE.MeshBasicMaterial({color:0x2b2c2a,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));gc.position.set((a+c)/2,e.h+1.75,(b+d)/2);haut.add(gc);
@@ -154,7 +154,8 @@ const E=G.etages.map((e,i)=>{
  const don0=cx.getImageData(0,0,cv.width,cv.height);
  (e.vides||[]).forEach(v=>{
   const a=X(v[0]),b=Z(v[1]),c=X(v[2]),d=Z(v[3]);cx.fillRect(a*S,b*S,(c-a)*S,(d-b)*S);
-  const tr=new THREE.Mesh(new THREE.PlaneGeometry(c-a,d-b),new THREE.MeshBasicMaterial({color:0x3a352e}));tr.rotation.x=-Math.PI/2;tr.position.set((a+c)/2,-9,(b+d)/2);g.add(tr);
+  const tr=new THREE.Mesh(new THREE.PlaneGeometry(c-a,d-b),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(FINIS[0]),color:0xb9ad98}));tr.rotation.x=-Math.PI/2;tr.position.set((a+c)/2,-9,(b+d)/2);g.add(tr);
+  [[(a+c)/2,b,c-a,0],[(a+c)/2,d,c-a,0],[a,(b+d)/2,d-b,1],[c,(b+d)/2,d-b,1]].forEach(([px,pz,l,t])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(l,9),matHaut);m.position.set(px,-4.5,pz);if(t)m.rotation.y=Math.PI/2;g.add(m)});
   // garde-corps : montants et lisses noirs
   const mg=new THREE.MeshBasicMaterial({color:0x1c1c1c});
   [[a,b,c,b],[c,b,c,d],[c,d,a,d],[a,d,a,b]].forEach(([xa,za,xb,zb])=>{const l=Math.hypot(xb-xa,zb-za);
@@ -171,7 +172,7 @@ const E=G.etages.map((e,i)=>{
   const an=new THREE.Mesh(new THREE.RingGeometry(.95,1.25,48),new THREE.MeshBasicMaterial({color:0xd6bd84,side:THREE.DoubleSide,transparent:true,opacity:.95}));an.rotation.x=-Math.PI/2;an.position.set(px,.06,pz);rg.add(an);
   const di=new THREE.Mesh(new THREE.CircleGeometry(.95,40),new THREE.MeshBasicMaterial({color:0xd6bd84,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));di.rotation.x=-Math.PI/2;di.position.set(px,.05,pz);rg.add(di);
   const fa=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,4.6,8),new THREE.MeshBasicMaterial({color:0xd6bd84,transparent:true,opacity:.5}));fa.position.set(px,2.3,pz);rg.add(fa);
-  const sp=new THREE.Sprite(etiquette(s.n,s.nom));sp.scale.set(4.4,.88,1);sp.position.set(px,5.1,pz);rg.add(sp);
+  const sp=new THREE.Sprite(etiquette(s.n,s.nom));sp.scale.set(3.2,.64,1);sp.position.set(px,6.5,pz);rg.add(sp);
   const ci=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,5.8,10),new THREE.MeshBasicMaterial({visible:false}));ci.position.set(px,2.9,pz);ci.userData.s=s;rg.add(ci);cibles.push(ci);
   s._x=px;s._z=pz;rg.userData={an,sp};g.add(rg);reperes.push(rg);
  });
@@ -193,7 +194,7 @@ $('#etages').addEventListener('click',ev=>{const b=ev.target.closest('button');i
 function modeVue(m){mode=m;$('#b-haut').textContent=m==='haut'?'Marcher':'Vue de haut';$('#b-haut').classList.toggle('actif',m==='haut');but=null;
  $('#aide').textContent=m==='haut'?(tactile?'Touche un endroit pour y entrer. Pince pour zoomer.':'Touche un endroit du plan pour y entrer. Glisse pour déplacer, molette ou pincement pour zoomer.'):(tactile?'Glisse pour regarder, la manette pour marcher. Touche un repère doré.':'Glisse pour regarder. Flèches ou W, A, S, D pour marcher. Touche un repère doré pour voir la pièce finie.');
  $('#manette').style.visibility=m==='haut'?'hidden':'visible';
- E.forEach(o=>{o.haut.visible=m!=='haut';o.solFini.visible=m!=='haut';o.reperes.forEach(r=>{const q=r.userData.sp;if(m==='haut'){q.scale.set(11,2.2,1);q.position.y=o.e.h+2}else{q.scale.set(4.4,.88,1);q.position.y=5.1}})});
+ E.forEach(o=>{o.haut.visible=m!=='haut';o.solFini.visible=m!=='haut';o.solPlan.visible=m==='haut';o.reperes.forEach(r=>{const q=r.userData.sp;if(m==='haut'){q.scale.set(11,2.2,1);q.position.y=o.e.h+2}else{q.scale.set(3.2,.64,1);q.position.y=6.5}})});
  if(m==='haut'){const o=E[ie];haut.x=o.W/2;haut.z=o.D/2;haut.h=95}}
 $('#b-haut').addEventListener('click',()=>modeVue(mode==='haut'?'marche':'haut'));
 $('#b-entrer').addEventListener('click',()=>{$('#accueil').hidden=true});
@@ -268,7 +269,7 @@ function boucle(t){
   if($('#accueil').hidden)(o.e.stations||[]).forEach(s=>{const d=Math.hypot(s._x-pos.x,s._z-pos.z);if(d<2.2&&vu!==s.id)montrer(s);if(d>7&&vu===s.id&&$('#fiche').hidden)vu=null});
   cam.fov=70;cam.position.copy(pos);cam.rotation.set(pitch,yaw,0);
  }else{cam.fov=50;cam.position.set(haut.x,haut.h,haut.z);cam.rotation.set(-Math.PI/2,0,0)}
- const pu=1+Math.sin(t/420)*.08;o.reperes.forEach(r=>r.userData.an.scale.set(pu,pu,1));
+ const pu=1+Math.sin(t/420)*.08;o.reperes.forEach((r,k)=>{r.userData.an.scale.set(pu,pu,1);const q=o.e.stations[k];r.userData.sp.visible=mode==='haut'||Math.hypot(q._x-pos.x,q._z-pos.z)>3.5});
  cam.updateProjectionMatrix();rendu.render(scene,cam);
  if(++nimg%4===0)dessinerMini();
  requestAnimationFrame(boucle);
@@ -278,7 +279,7 @@ etage(0);modeVue('marche');
 (function(){const h=location.hash.slice(1).split(',');if(h.length<2||!E[+h[0]])return;etage(+h[0]);
  if(h[1]==='haut')modeVue('haut');else if(h.length>=3){const o=E[ie];let x=o.X(+h[1]),z=o.Z(+h[2]);
   if(o.bloque(x,z)){let ok=false;for(let r=1;r<8&&!ok;r+=.5)for(let a=0;a<16&&!ok;a++){const nx=x+Math.cos(a*Math.PI/8)*r,nz=z+Math.sin(a*Math.PI/8)*r;if(!o.bloque(nx,nz)){x=nx;z=nz;ok=true}}}
-  pos.set(x,5.4,z);yaw=-(+h[3]||0)*Math.PI/180;pitch=0;const s=(o.e.stations||[]).find(q=>Math.hypot(q._x-x,q._z-z)<3);if(s)vu=s.id}
+  pos.set(x,5.4,z);yaw=-(+h[3]||0)*Math.PI/180;pitch=(+h[4]||0)*Math.PI/180;const s=(o.e.stations||[]).find(q=>Math.hypot(q._x-x,q._z-z)<3);if(s)vu=s.id}
  $('#accueil').hidden=true})();
 requestAnimationFrame(boucle);
 window.VISITE={E,etat:()=>({ie,mode,x:pos.x,z:pos.z,yaw}),aller:(i,x,y,cap)=>{etage(i);const o=E[i];pos.set(o.X(x),5.4,o.Z(y));yaw=-(cap||0)*Math.PI/180;pitch=0},haut:()=>modeVue('haut'),marche:()=>modeVue('marche')};

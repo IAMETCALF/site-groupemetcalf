@@ -239,11 +239,14 @@ function plan(k){
  S.forEach((s,i)=>{if(s.etage!==k)return;const b=document.createElement('button');b.type='button';b.dataset.i=i;b.textContent=i+1;b.title=s.nom;
   b.style.left=((s.x-x0)/(x1-x0)*100)+'%';b.style.top=((s.y-y0)/(y1-y0)*100)+'%';if(i===ici)b.classList.add('la');f.appendChild(b)});
 }
-function montrer(src){
- const autre=devant===A?B:A,j=jeton;
- const pose=()=>{if(j!==jeton)return;autre.classList.add('la');devant.classList.remove('la');devant=autre};
- autre.onload=pose;autre.src=src;if(autre.complete&&autre.naturalWidth)pose();
+function montrer(id){
+ // la petite image d'abord (elle arrive vite), la grande la remplace dès qu'elle est là
+ const autre=devant===A?B:A,j=jeton,gros='img/'+id+'-'+gr+'.jpg',vite='img/'+id+'-1100.jpg';
+ const pose=()=>{if(j!==jeton)return;autre.onload=null;autre.classList.add('la');devant.classList.remove('la');devant=autre;
+  if(gros!==vite&&!autre.src.endsWith(gros)){const g=new Image();g.onload=()=>{if(j===jeton)autre.src=gros};g.src=gros}};
+ autre.onload=pose;autre.src=(prets[gros]?gros:vite);if(autre.complete&&autre.naturalWidth)pose();
 }
+const prets={};function preparer(id){const g=new Image(),u='img/'+id+'-'+gr+'.jpg';g.onload=()=>{prets[u]=1};g.src=u}
 function couperVideo(){vid.pause();vid.classList.remove('la');vid.onended=vid.onplaying=null}
 function jouer(s,arrivee){
  const j=jeton;couperVideo();if(!s.video)return;
@@ -271,11 +274,11 @@ function aller(i,sansVideo){
   const fin=()=>{if(j!==jeton)return;autre.classList.add('la');devant.classList.remove('la');devant=autre;setTimeout(()=>{if(j===jeton)vid.classList.remove('la')},700)};
   vid.onended=fin;vid.onerror=fin;setTimeout(()=>{if(j===jeton&&vid.paused&&!vid.classList.contains('la'))fin()},2500);
  }else{
-  couperVideo();montrer(img);
+  couperVideo();montrer(s.id);
   if(film&&s.genre==='ambiance')setTimeout(()=>{if(j===jeton)jouer(s,false)},1100);
  }
  // préparer la suite
- const n=S[i+1];if(n){new Image().src='img/'+n.id+'-'+gr+'.jpg'}
+ const n=S[i+1];if(n)preparer(n.id);
  if(history.replaceState)history.replaceState(null,'','#'+s.id);
 }
 $('#b-av').addEventListener('click',()=>aller(ici-1,true));
