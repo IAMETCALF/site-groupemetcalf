@@ -59,7 +59,7 @@ a{color:inherit}
 .fleche:disabled{opacity:.25;cursor:default}
 .outils{position:absolute;z-index:3;right:var(--d);bottom:22px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .outils .btn{padding:10px 15px;font-size:13px}
-.rail{display:flex;gap:8px;overflow-x:auto;padding:14px var(--d) 14px var(--g);scrollbar-width:thin;scrollbar-color:var(--lig) transparent}
+.rail{position:relative;display:flex;gap:8px;overflow-x:auto;padding:14px var(--d) 14px var(--g);scrollbar-width:thin;scrollbar-color:var(--lig) transparent}
 .rail button{flex:0 0 auto;width:132px;padding:0;border:1px solid transparent;background:none;border-radius:6px;overflow:hidden;cursor:pointer;position:relative;opacity:.55;transition:opacity .2s,border-color .2s}
 .rail button img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .rail button span{position:absolute;left:6px;bottom:5px;font:400 10.5px/1 var(--corps);letter-spacing:.14em;color:var(--txt);text-shadow:0 1px 6px #000}
@@ -261,7 +261,7 @@ function aller(i,sansVideo){
  $('#b-av').disabled=i===0;$('#b-ap').disabled=i===S.length-1;
  const m=$('#b-marcher');m.hidden=!!s.dehors;m.href='marche/#'+s.etage+','+s.x+','+s.y+','+s.cap;
  $('#b-rejouer').hidden=!s.video;
- document.querySelectorAll('#rail button').forEach((b,k)=>{b.classList.toggle('la',k===i);if(k===i)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
+ const rl=$('#rail');rl.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('la',k===i);if(k===i)rl.scrollTo({left:b.offsetLeft-(rl.clientWidth-b.clientWidth)/2,behavior:'smooth'})});
  plan(s.etage);
  const img='img/'+s.id+'-'+gr+'.jpg',film=!sansVideo&&!calme&&s.video;
  if(film&&s.genre==='arrivee'&&avant===i-1){
