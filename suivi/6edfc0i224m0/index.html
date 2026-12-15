@@ -1,1 +1,305 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>En préparation</title><p>En préparation.</p>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>7049 Saint-Urbain · La visite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--fond:#0d0d0e;--fond2:#141413;--txt:#f4efe5;--doux:#cfc7b8;--gris:#9d968a;--or:#d6bd84;--lig:rgba(214,189,132,.26);--carte:#191817;
+ --titre:"Cormorant Garamond",Georgia,serif;--corps:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+ --g:max(20px,env(safe-area-inset-left,0px));--d:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--fond);color:var(--txt);font:300 17px/1.55 var(--corps);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--titre);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+.sur{font:400 12px/1 var(--corps);letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:400 15px/1 var(--corps);letter-spacing:.04em;color:var(--txt);background:rgba(13,13,14,.55);border:1px solid var(--lig);padding:14px 22px;border-radius:999px;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px);transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--or)}
+.btn.plein{background:var(--or);border-color:var(--or);color:#1a1712;font-weight:500}
+.btn.plein:hover{background:#e6d09c}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+/* Ouverture */
+.ouverture{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:#000}
+.ouverture video,.ouverture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ouverture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,14,.38) 0%,rgba(13,13,14,0) 30%,rgba(13,13,14,.25) 55%,rgba(13,13,14,.94) 100%)}
+.ouverture .dedans{position:relative;z-index:1;padding:0 var(--d) calc(54px + env(safe-area-inset-bottom,0px)) var(--g);max-width:1180px;width:100%;margin:0 auto;display:grid;gap:20px}
+.ouverture h1{font-size:clamp(64px,13vw,168px);line-height:.86;letter-spacing:-.015em}
+.ouverture h1 em{font-style:italic;color:var(--or)}
+.ouverture p{max-width:56ch;color:var(--doux);font-size:clamp(16px,1.5vw,19px)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.entete{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(20px + env(safe-area-inset-top,0px)) var(--d) 0 var(--g)}
+.entete b{font:500 13px/1 var(--corps);letter-spacing:.3em;text-transform:uppercase}
+.entete span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
+
+/* Visite guidée */
+.visite{background:var(--fond);padding:0 0 34px}
+.ecran{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 96px);min-height:300px;background:#000;overflow:hidden;margin:0 auto}
+.ecran img.vue,.ecran video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.ecran img.vue.la,.ecran video.la{opacity:1}
+.ecran video{transition:opacity .35s ease}
+.ecran::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,13,14,.5) 0%,rgba(13,13,14,0) 20%,rgba(13,13,14,0) 52%,rgba(13,13,14,.9) 100%)}
+.legende{position:absolute;z-index:2;left:var(--g);right:var(--d);bottom:22px;display:grid;gap:8px;max-width:760px}
+.legende .rang{font:400 12px/1 var(--corps);letter-spacing:.22em;color:var(--or);text-transform:uppercase}
+.legende h2{font-size:clamp(30px,4.6vw,62px);line-height:1}
+.legende p{color:var(--doux);font-size:clamp(14px,1.3vw,17px);max-width:60ch}
+.haut{position:absolute;z-index:2;left:var(--g);right:var(--d);top:16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.puce{font:400 11.5px/1 var(--corps);letter-spacing:.16em;text-transform:uppercase;background:rgba(13,13,14,.6);border:1px solid var(--lig);border-radius:999px;padding:8px 13px;color:var(--doux);backdrop-filter:blur(6px)}
+.fleche{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid var(--lig);background:rgba(13,13,14,.55);color:var(--txt);font:300 26px/1 var(--corps);cursor:pointer;backdrop-filter:blur(6px);display:grid;place-items:center;transition:border-color .2s,background .2s}
+.fleche:hover{border-color:var(--or);background:rgba(13,13,14,.8)}
+.fleche.av{left:var(--g)}.fleche.ap{right:var(--d)}
+.fleche:disabled{opacity:.25;cursor:default}
+.outils{position:absolute;z-index:3;right:var(--d);bottom:22px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.outils .btn{padding:10px 15px;font-size:13px}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:14px var(--d) 14px var(--g);scrollbar-width:thin;scrollbar-color:var(--lig) transparent}
+.rail button{flex:0 0 auto;width:132px;padding:0;border:1px solid transparent;background:none;border-radius:6px;overflow:hidden;cursor:pointer;position:relative;opacity:.55;transition:opacity .2s,border-color .2s}
+.rail button img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.rail button span{position:absolute;left:6px;bottom:5px;font:400 10.5px/1 var(--corps);letter-spacing:.14em;color:var(--txt);text-shadow:0 1px 6px #000}
+.rail button:hover{opacity:.9}
+.rail button.la{opacity:1;border-color:var(--or)}
+.sous{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;max-width:1180px;margin:18px auto 0;padding:0 var(--d) 0 var(--g);align-items:start}
+.sous h3{font-size:30px;margin-bottom:14px}
+.choix{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.choix li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid rgba(244,239,229,.09);align-items:baseline}
+.choix li:last-child{border-bottom:1px solid rgba(244,239,229,.09)}
+.et{font:400 10.5px/1 var(--corps);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.et::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:currentColor;vertical-align:1px}
+.et.decide{color:#9fc79a}.et.a_confirmer{color:#e2b25e}.et.ambiance{color:var(--gris)}.et.existant{color:#9db7cf}
+.plan{position:relative}
+.onglets{display:flex;gap:6px;margin-bottom:10px}
+.onglets button{font:400 12px/1 var(--corps);letter-spacing:.1em;text-transform:uppercase;color:var(--doux);background:none;border:1px solid var(--lig);border-radius:999px;padding:8px 13px;cursor:pointer}
+.onglets button.la{background:var(--or);border-color:var(--or);color:#1a1712;font-weight:500}
+.feuille{position:relative;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--lig)}
+.feuille img{width:100%;filter:grayscale(1) contrast(.9) brightness(1.04);opacity:.9}
+.feuille button{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid #fff;background:#8a6f35;color:#fff;font:500 11px/1 var(--corps);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.4);transition:transform .2s}
+.feuille button:hover{transform:scale(1.15)}
+.feuille button.la{background:#c0392b;transform:scale(1.25);z-index:2}
+.plan small{display:block;margin-top:9px;color:var(--gris);font-size:13px}
+
+/* Sections */
+.bloc{max-width:1180px;margin:0 auto;padding:84px var(--d) 0 var(--g)}
+.bloc>header{display:grid;gap:12px;margin-bottom:32px;max-width:720px}
+.bloc h2{font-size:clamp(38px,5.4vw,68px);line-height:1}
+.bloc header p{color:var(--doux)}
+.matieres{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.matiere{background:var(--carte);border:1px solid rgba(244,239,229,.08);border-radius:8px;overflow:hidden}
+.matiere i{display:block;height:108px}
+.matiere div{padding:14px 15px 16px;display:grid;gap:5px}
+.matiere b{font:400 22px/1.1 var(--titre)}
+.matiere em{font:400 11px/1 var(--corps);letter-spacing:.16em;color:var(--or);font-style:normal;text-transform:uppercase}
+.matiere span{font-size:14px;color:var(--gris);line-height:1.4}
+.reste{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
+.reste div{padding:18px 0;border-top:1px solid rgba(244,239,229,.1)}
+.reste b{display:block;font:400 24px/1.15 var(--titre);margin-bottom:5px;color:#e2b25e}
+.reste p{color:var(--doux);font-size:15.5px}
+.marche{margin-top:84px;position:relative;overflow:hidden;background:var(--fond2);border-block:1px solid rgba(244,239,229,.08)}
+.marche .dedans{max-width:1180px;margin:0 auto;padding:64px var(--d) 64px var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.marche h2{font-size:clamp(36px,5vw,62px);line-height:1;margin:12px 0 14px}
+.marche p{color:var(--doux);max-width:48ch;margin-bottom:22px}
+.marche a.apercu{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--lig)}
+.marche a.apercu img{width:100%;aspect-ratio:16/10;object-fit:cover}
+footer{max-width:1180px;margin:0 auto;padding:54px var(--d) calc(54px + env(safe-area-inset-bottom,0px)) var(--g);color:var(--gris);font-size:14px;display:grid;gap:6px}
+footer b{font:500 12px/1 var(--corps);letter-spacing:.3em;text-transform:uppercase;color:var(--txt)}
+
+/* Film */
+#cine{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:20px}
+#cine video{width:min(100%,calc((100svh - 90px)*16/9));border-radius:6px}
+#cine button{position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:calc(16px + env(safe-area-inset-top,0px))}
+
+@media (max-width:860px){
+ body{font-size:16px}
+ .ecran{aspect-ratio:auto;height:62svh;max-height:none}
+ .fleche{width:44px;height:44px;top:38%}
+ .legende{bottom:62px}
+ .outils{left:var(--g);right:var(--d);bottom:14px;justify-content:flex-start}
+ .outils .btn{padding:9px 13px;font-size:12.5px}
+ .sous,.marche .dedans{grid-template-columns:minmax(0,1fr);gap:30px}
+ .choix li{grid-template-columns:minmax(0,1fr);gap:6px}
+ .rail button{width:104px}
+ .entete span{display:none}
+ .bloc{padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ecran img.vue,.ecran video{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="ouverture" id="haut">
+  <img src="img/rue-1100.jpg" alt="" id="affiche">
+  <video id="film-fond" muted loop playsinline preload="none" poster="img/rue-2200.jpg" aria-hidden="true"></video>
+  <div class="entete"><b>Groupe Metcalf</b><span>Plan 0.2.9 · images d'ambiance</span></div>
+  <div class="dedans">
+    <span class="sur">7049 Saint-Urbain</span>
+    <h1>La <em>visite</em></h1>
+    <p>Entre par la rue Saint-Urbain et marche dans ta maison telle qu'on est en train de la bâtir : le plan 0.2.9 et les choix que tu as confirmés.</p>
+    <div class="actions">
+      <a class="btn plein" href="#visite" id="b-commencer">Commencer la visite <span aria-hidden="true">→</span></a>
+      <a class="btn" href="marche/">Marcher librement</a>
+      <button class="btn" type="button" id="b-film">Voir le film</button>
+    </div>
+  </div>
+</section>
+
+<section class="visite" id="visite" aria-label="La visite guidée">
+  <div class="ecran" id="ecran">
+    <img class="vue la" id="vue-a" alt="">
+    <img class="vue" id="vue-b" alt="">
+    <video id="plan-video" muted playsinline preload="none"></video>
+    <div class="haut"><span class="puce" id="lieu"></span><span class="puce">Image d'ambiance</span></div>
+    <button class="fleche av" type="button" id="b-av" aria-label="Pièce précédente">‹</button>
+    <button class="fleche ap" type="button" id="b-ap" aria-label="Pièce suivante">›</button>
+    <div class="legende"><span class="rang" id="rang"></span><h2 id="nom"></h2><p id="texte"></p></div>
+    <div class="outils">
+      <button class="btn" type="button" id="b-rejouer" hidden>Rejouer le mouvement</button>
+      <a class="btn" id="b-marcher" href="marche/">Marcher ici</a>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+  <div class="sous">
+    <div>
+      <h3>Dans cette pièce</h3>
+      <ul class="choix" id="choix"></ul>
+    </div>
+    <div class="plan">
+      <h3>Où tu es</h3>
+      <div class="onglets" id="onglets"></div>
+      <div class="feuille" id="feuille"><img id="plan-img" alt="Plan de l'étage"></div>
+      <small>Touche un numéro sur le plan pour t'y rendre.</small>
+    </div>
+  </div>
+</section>
+
+<section class="marche">
+  <div class="dedans">
+    <div>
+      <span class="sur">La maquette</span>
+      <h2>Marche où tu veux</h2>
+      <p>La maquette reprend le plan 0.2.9 à ses vraies dimensions. Tu te promènes d'une pièce à l'autre, sur les deux étages, et chaque repère doré ouvre l'image de la pièce où tu te trouves.</p>
+      <a class="btn plein" href="marche/">Entrer dans la maquette <span aria-hidden="true">→</span></a>
+    </div>
+    <a class="apercu" href="marche/"><img src="img/marche-apercu.jpg" alt="Aperçu de la maquette" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="bloc" id="matieres">
+  <header><span class="sur">Ce que tu as choisi</span><h2>Les matières</h2><p>Les finis confirmés qui reviennent d'une pièce à l'autre. Les teintes ci-dessous donnent le ton; les vrais échantillons font foi.</p></header>
+  <div class="matieres" id="liste-matieres"></div>
+</section>
+
+<section class="bloc" id="reste">
+  <header><span class="sur">Avant de figer les images</span><h2>Ce qui reste à confirmer</h2><p>Pour montrer la maison finie, il a fallu supposer quelques éléments. Dis-nous ce que tu veux changer et on refait l'image.</p></header>
+  <div class="reste" id="liste-reste"></div>
+</section>
+
+<footer>
+  <b>Groupe Metcalf</b>
+  <span>Page privée, préparée pour toi. Les images et les films sont des images d'ambiance : ils montrent l'intention, pas le résultat exact.</span>
+  <span>Version du 15 décembre 2026 · plan 0.2.9</span>
+</footer>
+
+<div id="cine" hidden><button class="btn" type="button" id="b-fermer">Fermer</button><video controls playsinline preload="none" poster="img/rue-2200.jpg"></video></div>
+
+<script>
+window.V={"titre":"7049 Saint-Urbain","sous_titre":"La visite","accroche":"Entre par la rue Saint-Urbain et marche dans ta maison telle qu'on est en train de la bâtir : le plan 0.2.9 et les choix que tu as confirmés.","etages":[{"nom":"Rez-de-chaussée","boite":[120,60,810,730],"img":"plan-0.jpg"},{"nom":"Étage","boite":[190,60,880,730],"img":"plan-1.jpg"}],"stations":[{"id":"rue","nom":"De la rue Saint-Urbain","lieu":"Dehors","img":"s1-exterieur.png","etage":0,"x":470,"y":722,"cap":0,"dehors":true,"texte":"Le bâtiment tel qu'on le voit du trottoir, en fin de journée.","choix":[["existant","La façade de brique et ses fenêtres, telles qu'elles sont aujourd'hui"],["a_confirmer","La porte d'entrée sera remplacée; le modèle n'est pas choisi. L'image garde l'allure actuelle"],["ambiance","L'enseigne est retirée sur l'image; le numéro et les bacs à plantes sont une idée"]]},{"id":"portail","nom":"Le portail","lieu":"Dehors","img":"s2-portail.png","video":"v1","genre":"arrivee","etage":0,"x":420,"y":700,"cap":0,"dehors":true,"texte":"On s'approche. Derrière la porte vitrée, on voit déjà le hall et, au fond, le salon.","choix":[["a_confirmer","Le modèle de la porte d'entrée"],["ambiance","Les appliques, le numéro et les bacs à plantes"]]},{"id":"hall","nom":"Le hall d'entrée","lieu":"Rez-de-chaussée · pièce 2","img":"s3-hall.png","video":"v2","genre":"arrivee","etage":0,"x":390,"y":630,"cap":0,"texte":"La porte s'ouvre. Le hall mène tout droit au salon; l'escalier et l'ascenseur sont à gauche.","choix":[["decide","Portes intégrées, à fleur du mur : noyer du côté du couloir, blanc du côté de la pièce"],["decide","Plaques d'interrupteurs en laiton"],["a_confirmer","Le plancher : travertin beige en pose droite sur l'image; le fini et le motif restent à choisir"],["ambiance","La console, le miroir et l'éclairage"]]},{"id":"salon","nom":"Le salon, sur deux étages","lieu":"Rez-de-chaussée · pièce 16","img":"s4-salon.png","video":"v3","genre":"arrivee","etage":0,"x":300,"y":250,"cap":315,"texte":"Le hall débouche sur le grand volume : le salon monte sur deux étages et la mezzanine le regarde d'en haut.","choix":[["decide","Le volume ouvert sur les deux étages et la mezzanine, selon le plan 0.2.9"],["decide","Le foyer au gaz linéaire et son habillage de noyer, sur le mur du fond"],["a_confirmer","Les couleurs du velours du mobilier (vert, terracotta et bleu sur l'image)"],["a_confirmer","Le plafond : poutrelles blanches apparentes sur l'image"],["a_confirmer","Le garde-corps de la mezzanine"]]},{"id":"foyer","nom":"Le mur du foyer","lieu":"Rez-de-chaussée · pièce 16","img":"s5-foyer.png","video":"v4","genre":"arrivee","etage":0,"x":250,"y":150,"cap":0,"texte":"On s'avance vers le foyer. Le noyer court d'un bout à l'autre du mur.","choix":[["decide","Foyer au gaz Enviro C72I"],["decide","Habillage en noyer américain : un banc bas, des montants de trois lattes, des tablettes"],["decide","Ruban lumineux sous les tablettes, blanc chaud 3000 K"],["ambiance","Les livres, les céramiques et les plantes"]]},{"id":"cuisine","nom":"La cuisine du rez-de-chaussée","lieu":"Rez-de-chaussée · pièce 15","img":"s6-cuisine15.png","video":"v6","genre":"ambiance","etage":0,"x":460,"y":225,"cap":270,"texte":"À côté du salon, la cuisine reste basse pour garder la vue dégagée.","choix":[["decide","Des meubles bas seulement, aucune armoire haute"],["decide","Façades cannelées en noyer américain"],["decide","Comptoir en pierre noire de 3 cm"],["decide","Poignées en barre de laiton moleté"],["decide","Colonne du four, plaque à induction et presqu'île"],["ambiance","La table, les chaises et le luminaire"]]},{"id":"vapeur","nom":"La douche vapeur","lieu":"Rez-de-chaussée · pièce 14","img":"s12-vapeur.jpg","video":"v12","genre":"ambiance","etage":0,"x":605,"y":235,"cap":90,"texte":"Près du gym, la douche vapeur. C'est le rendu que tu as déjà dans ton portail.","choix":[["decide","Céramique au fini travertin, en grands carreaux de 24 × 48"],["decide","Robinetterie en bronze brossé"],["decide","Banc intégré et paroi de verre"]]},{"id":"ascenseur","nom":"L'ascenseur","lieu":"Rez-de-chaussée · près de l'escalier","img":"s13-ascenseur.jpg","etage":0,"x":380,"y":475,"cap":0,"texte":"Pour monter, l'escalier ou l'ascenseur Savaria. Les points à trancher pour lancer la fabrication sont dans la section « L'ascenseur » de ton portail.","choix":[["decide","Ascenseur résidentiel Savaria"],["a_confirmer","Les finis de la cabine et des portes"]]},{"id":"mezzanine","nom":"La mezzanine","lieu":"Étage · circulation 46","img":"s7-mezzanine.png","video":"v7","genre":"ambiance","etage":1,"x":440,"y":300,"cap":290,"texte":"En haut, la mezzanine longe le vide et donne sur le salon.","choix":[["decide","Bibliothèque en noyer sur pieds de laiton"],["a_confirmer","Le plancher de l'étage : chêne brossé sur l'image; le fini reste à choisir"],["a_confirmer","Le garde-corps et le plafond de poutrelles apparentes"]]},{"id":"chambre","nom":"La chambre principale","lieu":"Étage · pièce 37","img":"s9-chambre37.png","video":"v9","genre":"ambiance","etage":1,"x":562,"y":178,"cap":270,"texte":"La chambre principale, avec son dressing et sa salle de bain.","choix":[["decide","Tête de lit en trois modules de 110 cm, velours terracotta 1202, sur panneau de noyer"],["decide","Elle arrive déjà faite, avec ses lumières et ses prises : un câble l'attend derrière le lit"],["ambiance","La literie, le banc, le tapis et les rideaux"]]},{"id":"dressing","nom":"Le dressing","lieu":"Étage · pièce 38","img":"s10-dressing38.png","video":"v10","genre":"ambiance","etage":1,"x":536,"y":277,"cap":90,"texte":"Entre la chambre et le couloir, le dressing en noyer, des deux côtés.","choix":[["decide","Armoires en noyer américain, hautes de 244 cm sous un plafond de 248 cm"],["decide","Penderies, tablettes et tiroirs selon le dessin"],["a_confirmer","L'éclairage intégré aux tablettes"]]},{"id":"sdb","nom":"La salle de bain principale","lieu":"Étage · pièce 36","img":"s11-sdb36.jpg","video":"v11","genre":"ambiance","etage":1,"x":638,"y":165,"cap":0,"texte":"La salle de bain de la chambre principale. C'est le rendu que tu as déjà dans ton portail.","choix":[["decide","Céramique au fini travertin, en grands carreaux de 24 × 48"],["decide","Carreaux métro posés à la verticale"],["decide","Vanité suspendue"],["decide","Robinetterie et sèche-serviettes en bronze brossé"]]},{"id":"sejour","nom":"La cuisine et le séjour de l'étage","lieu":"Étage · pièce 26","img":"s8-sejour26.png","video":"v8","genre":"ambiance","etage":1,"x":760,"y":640,"cap":0,"texte":"Le deuxième lieu de vie : le séjour devant le foyer, la table, puis la cuisine et son îlot au bout.","choix":[["decide","Cuisine en meubles bas seulement, façades cannelées en noyer, pierre noire de 3 cm"],["decide","Îlot, colonne du four et plaque à induction"],["decide","Foyer au gaz Enviro C72I habillé de noyer, téléviseur de 85 po au-dessus"],["a_confirmer","Le plancher de chêne et les couleurs du velours du mobilier"],["ambiance","La table, les chaises et le luminaire"]]}],"matieres":[{"nom":"Noyer américain","ref":"NW-01","ou":"Cuisines, foyers, bibliothèques, dressing 38, portes du côté du couloir","c":["#6b4226","#8a5a36","#5a3620"]},{"nom":"Teck","ref":"TK-01","ou":"Chambres et dressings 40, 42 et 44","c":["#a8793f","#c0904f","#946a36"]},{"nom":"Pierre noire, 3 cm","ref":"","ou":"Comptoirs des deux cuisines","c":["#1c1c1e","#2a2a2d","#151517"]},{"nom":"Laiton","ref":"","ou":"Poignées en barre moletée, plaques d'interrupteurs, pieds des bibliothèques","c":["#b8975a","#d9be84","#a5844a"]},{"nom":"Velours terracotta","ref":"1202","ou":"Têtes de lit des chambres 20, 37, 42 et 44","c":["#b0573a","#c46a4a","#9c4a30"]},{"nom":"Velours vert Essex","ref":"HC-188","ou":"Têtes de lit des chambres 25 et 30","c":["#2f4a3a","#3c5c49","#263d30"]},{"nom":"Céramique au fini travertin","ref":"24 × 48","ou":"Salles de bain et douche vapeur","c":["#d9c8ab","#e6d8be","#cbb898"]},{"nom":"Carreaux métro à la verticale","ref":"","ou":"Murs d'accent des salles de bain","c":["#3d6650","#4b7a60","#335644"]},{"nom":"Bronze brossé","ref":"","ou":"Robinetterie et accessoires des salles de bain","c":["#8d7556","#a58c6a","#7a6448"]},{"nom":"Briques de verre","ref":"","ou":"Cloisons qui laissent passer la lumière, dans les salles de bain","c":["#cfe0e4","#e6f0f2","#b9cfd4"]}],"a_confirmer":[["Les planchers","Travertin beige en pose droite au rez-de-chaussée et chêne brossé à l'étage sur les images. Le fini et le motif ne sont pas encore choisis."],["Les plafonds","Poutrelles blanches apparentes au-dessus du salon et de la mezzanine, plafond lisse ailleurs. C'est une hypothèse."],["Le velours du mobilier","Vert, terracotta et bleu sur les images. Les couleurs confirmées sont celles des têtes de lit."],["La porte d'entrée","Le remplacement est prévu; le modèle reste à choisir."],["Le garde-corps de la mezzanine","Acier noir à barreaux horizontaux sur les images, à valider."],["Le mobilier et les accessoires","Tables, luminaires, tapis, miroirs et plantes sont là pour l'ambiance."]]};
+(function(){
+const V=window.V,S=V.stations,$=s=>document.querySelector(s);
+const petit=matchMedia('(max-width:860px)').matches,calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const suf=petit?'-m':'',gr=petit?'1100':'2200';
+const ET={decide:'Décidé',a_confirmer:'À confirmer',ambiance:'Ambiance',existant:'Existant'};
+const A=$('#vue-a'),B=$('#vue-b'),vid=$('#plan-video');
+let ici=-1,devant=A,jeton=0,etageVu=0;
+
+// ouverture : le film en boucle, sans son
+const fond=$('#film-fond');
+if(!calme){fond.src='v/film'+suf+'.mp4';fond.play().catch(()=>{})}
+$('#b-film').addEventListener('click',()=>{const c=$('#cine'),v=c.querySelector('video');c.hidden=false;if(!v.src)v.src='v/film.mp4';v.currentTime=0;v.play().catch(()=>{})});
+function fermerCine(){const c=$('#cine');c.querySelector('video').pause();c.hidden=true}
+$('#b-fermer').addEventListener('click',fermerCine);$('#cine').addEventListener('click',e=>{if(e.target.id==='cine')fermerCine()});
+
+// rail
+$('#rail').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" title="${s.nom}"><img src="img/${s.id}-360.jpg" alt="${s.nom}" loading="lazy"><span>${String(i+1).padStart(2,'0')}</span></button>`).join('');
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aller(+b.dataset.i)});
+$('#onglets').innerHTML=V.etages.map((e,i)=>`<button type="button" data-i="${i}">${e.nom}</button>`).join('');
+$('#onglets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)plan(+b.dataset.i)});
+$('#feuille').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aller(+b.dataset.i)});
+
+function plan(k){
+ etageVu=k;const e=V.etages[k],[x0,y0,x1,y1]=e.boite,f=$('#feuille');
+ $('#plan-img').src='img/'+e.img;
+ document.querySelectorAll('#onglets button').forEach((b,i)=>b.classList.toggle('la',i===k));
+ f.querySelectorAll('button').forEach(b=>b.remove());
+ S.forEach((s,i)=>{if(s.etage!==k)return;const b=document.createElement('button');b.type='button';b.dataset.i=i;b.textContent=i+1;b.title=s.nom;
+  b.style.left=((s.x-x0)/(x1-x0)*100)+'%';b.style.top=((s.y-y0)/(y1-y0)*100)+'%';if(i===ici)b.classList.add('la');f.appendChild(b)});
+}
+function montrer(src){
+ const autre=devant===A?B:A,j=jeton;
+ const pose=()=>{if(j!==jeton)return;autre.classList.add('la');devant.classList.remove('la');devant=autre};
+ autre.onload=pose;autre.src=src;if(autre.complete&&autre.naturalWidth)pose();
+}
+function couperVideo(){vid.pause();vid.classList.remove('la');vid.onended=vid.onplaying=null}
+function jouer(s,arrivee){
+ const j=jeton;couperVideo();if(!s.video)return;
+ vid.src='v/'+s.video+suf+'.mp4';vid.currentTime=0;
+ vid.onplaying=()=>{if(j===jeton)vid.classList.add('la')};
+ vid.onended=()=>{if(j!==jeton)return;if(arrivee){devant.classList.add('la');vid.classList.remove('la')}};
+ vid.play().catch(()=>{if(arrivee&&j===jeton){}});
+}
+function aller(i,sansVideo){
+ if(i<0||i>=S.length||i===ici)return;
+ const s=S[i],avant=ici;ici=i;jeton++;const j=jeton;
+ $('#lieu').textContent=s.lieu;$('#rang').textContent=String(i+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');
+ $('#nom').textContent=s.nom;$('#texte').textContent=s.texte;
+ $('#choix').innerHTML=s.choix.map(c=>`<li><span class="et ${c[0]}">${ET[c[0]]}</span><span>${c[1]}</span></li>`).join('');
+ $('#b-av').disabled=i===0;$('#b-ap').disabled=i===S.length-1;
+ const m=$('#b-marcher');m.hidden=!!s.dehors;m.href='marche/#'+s.etage+','+s.x+','+s.y+','+s.cap;
+ $('#b-rejouer').hidden=!s.video;
+ document.querySelectorAll('#rail button').forEach((b,k)=>{b.classList.toggle('la',k===i);if(k===i)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
+ plan(s.etage);
+ const img='img/'+s.id+'-'+gr+'.jpg',film=!sansVideo&&!calme&&s.video;
+ if(film&&s.genre==='arrivee'&&avant===i-1){
+  // le plan part de l'image précédente et finit sur celle-ci : on prépare l'image dessous
+  const autre=devant===A?B:A;autre.src=img;
+  jouer(s,true);
+  const fin=()=>{if(j!==jeton)return;autre.classList.add('la');devant.classList.remove('la');devant=autre;setTimeout(()=>{if(j===jeton)vid.classList.remove('la')},700)};
+  vid.onended=fin;vid.onerror=fin;setTimeout(()=>{if(j===jeton&&vid.paused&&!vid.classList.contains('la'))fin()},2500);
+ }else{
+  couperVideo();montrer(img);
+  if(film&&s.genre==='ambiance')setTimeout(()=>{if(j===jeton)jouer(s,false)},1100);
+ }
+ // préparer la suite
+ const n=S[i+1];if(n){new Image().src='img/'+n.id+'-'+gr+'.jpg'}
+ if(history.replaceState)history.replaceState(null,'','#'+s.id);
+}
+$('#b-av').addEventListener('click',()=>aller(ici-1,true));
+$('#b-ap').addEventListener('click',()=>aller(ici+1));
+$('#b-rejouer').addEventListener('click',()=>{const s=S[ici];jeton++;const j=jeton;
+ if(s.genre==='arrivee'){vid.src='v/'+s.video+suf+'.mp4';vid.onplaying=()=>vid.classList.add('la');vid.onended=()=>{if(j===jeton)vid.classList.remove('la')};vid.play().catch(()=>{})}
+ else jouer(s,false)});
+addEventListener('keydown',e=>{if(!$('#cine').hidden){if(e.key==='Escape')fermerCine();return}
+ const r=$('#ecran').getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)return;
+ if(e.key==='ArrowRight')aller(ici+1);if(e.key==='ArrowLeft')aller(ici-1,true)});
+// glisser du doigt
+let gx=null;$('#ecran').addEventListener('touchstart',e=>{gx=e.touches[0].clientX},{passive:true});
+$('#ecran').addEventListener('touchend',e=>{if(gx===null)return;const d=e.changedTouches[0].clientX-gx;gx=null;if(d<-60)aller(ici+1);if(d>60)aller(ici-1,true)},{passive:true});
+$('#b-commencer').addEventListener('click',()=>{if(ici!==0){ici=-1;aller(0)}});
+
+// matières et points à confirmer
+$('#liste-matieres').innerHTML=V.matieres.map(m=>`<div class="matiere"><i style="background:linear-gradient(120deg,${m.c[0]},${m.c[1]} 55%,${m.c[2]})"></i><div><b>${m.nom}</b>${m.ref?`<em>${m.ref}</em>`:''}<span>${m.ou}</span></div></div>`).join('');
+$('#liste-reste').innerHTML=V.a_confirmer.map(r=>`<div><b>${r[0]}</b><p>${r[1]}</p></div>`).join('');
+
+// départ : une pièce nommée dans l'adresse, sinon la rue
+const h=location.hash.slice(1),k=S.findIndex(s=>s.id===h);
+aller(k>=0?k:0,true);
+if(k>=0)setTimeout(()=>$('#visite').scrollIntoView(),60);
+})();
+</script>
+</body>
+</html>
