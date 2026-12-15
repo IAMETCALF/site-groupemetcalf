@@ -301,7 +301,7 @@ $('#liste-reste').innerHTML=V.a_confirmer.map(r=>`<div><b>${r[0]}</b><p>${r[1]}<
 // départ : une pièce nommée dans l'adresse, sinon la rue
 const h=location.hash.slice(1),k=S.findIndex(s=>s.id===h);
 aller(k>=0?k:0,true);
-if(k>=0)setTimeout(()=>$('#visite').scrollIntoView(),60);
+if(k>=0){const descendre=()=>scrollTo({top:$('#visite').getBoundingClientRect().top+scrollY,behavior:'instant'});setTimeout(descendre,80);addEventListener('load',descendre)}
 })();
 </script>
 </body>
