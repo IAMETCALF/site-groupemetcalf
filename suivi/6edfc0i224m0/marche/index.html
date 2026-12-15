@@ -154,7 +154,7 @@ const E=G.etages.map((e,i)=>{
  const don0=cx.getImageData(0,0,cv.width,cv.height);
  (e.vides||[]).forEach(v=>{
   const a=X(v[0]),b=Z(v[1]),c=X(v[2]),d=Z(v[3]);cx.fillRect(a*S,b*S,(c-a)*S,(d-b)*S);
-  const tr=new THREE.Mesh(new THREE.PlaneGeometry(c-a,d-b),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(FINIS[0]),color:0xb9ad98}));tr.rotation.x=-Math.PI/2;tr.position.set((a+c)/2,-9,(b+d)/2);g.add(tr);
+  const tr=new THREE.Mesh(new THREE.PlaneGeometry(c-a,d-b),(()=>{const t=new THREE.CanvasTexture(FINIS[0]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set((c-a)/4,(d-b)/4);return new THREE.MeshBasicMaterial({map:t,color:0xc9bda8})})());tr.rotation.x=-Math.PI/2;tr.position.set((a+c)/2,-9,(b+d)/2);g.add(tr);
   [[(a+c)/2,b,c-a,0],[(a+c)/2,d,c-a,0],[a,(b+d)/2,d-b,1],[c,(b+d)/2,d-b,1]].forEach(([px,pz,l,t])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(l,9),matHaut);m.position.set(px,-4.5,pz);if(t)m.rotation.y=Math.PI/2;g.add(m)});
   // garde-corps : montants et lisses noirs
   const mg=new THREE.MeshBasicMaterial({color:0x1c1c1c});
