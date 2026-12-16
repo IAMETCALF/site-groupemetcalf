@@ -146,6 +146,15 @@ const E=G.etages.map((e,i)=>{
   const ci=new THREE.Mesh(new THREE.SphereGeometry(.75,10,8),new THREE.MeshBasicMaterial({visible:false}));ci.position.set(ex+p.nx*.2,hy+.3,ez+p.ny*.2);ci.userData.p=p;pg.add(ci);cibles.push(ci);
   pg.userData.g=T.g;g.add(pg);pts.push(pg);p._x=px;p._z=pz;
  });
+ (e.objets||[]).forEach(o=>{
+  let ax=1e9,az=1e9,bx=-1e9,bz=-1e9,hm=0;
+  o.b.forEach(b=>{const a=X(b[0]),c=Z(b[1]),d=X(b[2]),f=Z(b[3]),w=Math.abs(d-a),p=Math.abs(f-c),h=b[5]-b[4];
+   const me=new THREE.Mesh(new THREE.BoxGeometry(w,h,p),new THREE.MeshLambertMaterial({color:new THREE.Color(b[6])}));me.position.set((a+d)/2,b[4]+h/2,(c+f)/2);g.add(me);
+   const ar=new THREE.LineSegments(new THREE.EdgesGeometry(me.geometry),new THREE.LineBasicMaterial({color:0x1a1a1a}));ar.position.copy(me.position);g.add(ar);
+   ax=Math.min(ax,a,d);bx=Math.max(bx,a,d);az=Math.min(az,c,f);bz=Math.max(bz,c,f);hm=Math.max(hm,b[5])});
+  if(o.n){const c=document.createElement('canvas');c.width=512;c.height=96;const k=c.getContext('2d');k.fillStyle='rgba(20,30,60,.88)';k.fillRect(0,0,512,96);k.fillStyle='#fff';k.font='600 44px Segoe UI,Arial,sans-serif';k.textAlign='center';k.textBaseline='middle';k.fillText(o.n,256,50,490);
+   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));sp.scale.set(3.2,.6,1);sp.position.set((ax+bx)/2,hm+.7,(az+bz)/2);g.add(sp)}
+ });
  g.visible=false;scene.add(g);
  const im=new Image();im.src=e.img;
  return {e,g,W,D,X,Z,murs,sol,bloque,plein,cibles,pts,im};
