@@ -89,7 +89,7 @@ button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
   <button id="b-entrer" type="button">Allumer</button>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="geo.js?v=1797452323"></script>
+<script src="geo.js?v=1797454526"></script>
 <script>
 (function(){
 const G=window.GEO,F=1/G.pt_pied,$=s=>document.querySelector(s);
@@ -100,7 +100,8 @@ rendu.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x05060a);
 const cam=new THREE.PerspectiveCamera(50,1,.15,1200);cam.rotation.order='YXZ';
 const dehors=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshBasicMaterial({color:0x08090d}));dehors.rotation.x=-Math.PI/2;dehors.position.set(40,-.06,40);scene.add(dehors);
-const UMIX={value:1},AMB={value:new THREE.Vector3(.05,.06,.09)};
+const UMIX={value:1},AMB={value:new THREE.Vector3(.05,.06,.09)};const UNI={value:0};let FOVM=72;
+(function(){const a=parseFloat(new URLSearchParams(location.search).get('amb'));if(a>0){AMB.value.set(a,a,a);UNI.value=1}})(); // ?amb=0.3 : maquette plus claire (pour tirer le squelette d'une image)
 const ch=new THREE.TextureLoader();
 function tex(u){const t=ch.load(u);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t}
 function toile(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)}
@@ -109,9 +110,11 @@ const T_BANDE=toile(8,64,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.add
 const T_LAVE=toile(8,128,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,255,255,.48)');g.addColorStop(.72,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
 const VS='varying vec3 vW;varying vec3 vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}';
 const LUMI='uniform sampler2D tA;uniform sampler2D tB;uniform float mixv;uniform vec2 dim;uniform vec3 amb;varying vec3 vW;varying vec3 vN;vec3 lum(vec2 p){vec2 u=vec2(p.x/dim.x,1.-p.y/dim.y);return mix(texture2D(tA,u).rgb,texture2D(tB,u).rgb,mixv);}';
-const FS_SOL=LUMI+'uniform sampler2D plan;uniform vec4 vide;uniform float trou;void main(){if(trou>.5&&vW.x>vide.x&&vW.x<vide.z&&vW.z>vide.y&&vW.z<vide.w)discard;vec2 u=vec2(vW.x/dim.x,1.-vW.z/dim.y);float g=dot(texture2D(plan,u).rgb,vec3(.333));vec3 b=mix(vec3(.42,.39,.35),vec3(.93,.90,.85),smoothstep(.3,.96,g));vec3 L=lum(vW.xz);gl_FragColor=vec4(b*(amb+L*1.06),1.);}';
+const FS_SOL=LUMI+'uniform sampler2D plan;uniform float uni;uniform vec4 vide;uniform float trou;void main(){if(trou>.5&&vW.x>vide.x&&vW.x<vide.z&&vW.z>vide.y&&vW.z<vide.w)discard;vec2 u=vec2(vW.x/dim.x,1.-vW.z/dim.y);float g=mix(dot(texture2D(plan,u).rgb,vec3(.333)),.9,uni);vec3 b=mix(vec3(.42,.39,.35),vec3(.93,.90,.85),smoothstep(.3,.96,g));vec3 L=lum(vW.xz);gl_FragColor=vec4(b*(amb+L*1.06),1.);}';
 const FS_MUR=LUMI+'uniform float yb;uniform float hh;void main(){vec3 n=normalize(vN);if(n.y>.5){gl_FragColor=vec4(.105,.11,.13,1.);return;}vec3 L=lum(vW.xz+n.xz*.95);float v=clamp((vW.y-yb)/hh,0.,1.);gl_FragColor=vec4(vec3(.93,.90,.86)*(amb*.9+L*(.62+.42*v)),1.);}';
 const FS_PLAF=LUMI+'uniform vec4 vide;uniform float trou;void main(){if(trou>.5&&vW.x>vide.x&&vW.x<vide.z&&vW.z>vide.y&&vW.z<vide.w)discard;vec3 L=lum(vW.xz);gl_FragColor=vec4(vec3(.88,.86,.82)*(amb*.7+L*.5),1.);}';
+const VS_OBJ='attribute vec3 col;varying vec3 vC;varying vec3 vW;varying vec3 vN;void main(){vC=col;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}';
+const FS_OBJ=LUMI+'varying vec3 vC;void main(){vec3 n=normalize(vN);vec3 L=lum(vW.xz+n.xz*.5);float f=.62+.38*max(n.y,0.)+.1*n.x+.05*n.z;gl_FragColor=vec4(vC*(amb*1.5+L*f),1.);}';
 const e1=G.etages[1],v1=(e1.vides||[])[0]||[0,0,0,0];
 const VIDE=new THREE.Vector4((v1[0]-e1.boite[0])*F,(v1[1]-e1.boite[1])*F,(v1[2]-e1.boite[0])*F,(v1[3]-e1.boite[1])*F);
 const LUM=[],NOIR=new THREE.Color(0x202227);
@@ -124,8 +127,8 @@ const E=G.etages.map((e,i)=>{
  const [x0,y0,x1,y1]=e.boite,W=(x1-x0)*F,D=(y1-y0)*F,g=new THREE.Group(),X=x=>(x-x0)*F,Z=y=>(y-y0)*F,h=e.h,yb=i?G.etages[0].h+G.dalle:0;
  g.position.y=yb;
  const plan=tex(e.img);plan.anisotropy=rendu.capabilities.getMaxAnisotropy();
- const lums=G.scenes.map(s=>tex('lum-'+i+'-'+s.c+'.jpg?v=1797452323'));
- const uni=()=>({tA:{value:lums[0]},tB:{value:lums[0]},mixv:UMIX,dim:{value:new THREE.Vector2(W,D)},amb:AMB,plan:{value:plan},vide:{value:VIDE},trou:{value:0},yb:{value:yb},hh:{value:h}});
+ const lums=G.scenes.map(s=>tex('lum-'+i+'-'+s.c+'.jpg?v=1797454526'));
+ const uni=()=>({tA:{value:lums[0]},tB:{value:lums[0]},mixv:UMIX,dim:{value:new THREE.Vector2(W,D)},amb:AMB,plan:{value:plan},uni:UNI,vide:{value:VIDE},trou:{value:0},yb:{value:yb},hh:{value:h}});
  const uS=uni(),uM=uni(),uP=uni();uS.trou.value=i?1:0;uP.trou.value=i?0:1;
  const gs=new THREE.PlaneGeometry(W,D);gs.rotateX(-Math.PI/2);gs.translate(W/2,0,D/2);
  const sol=new THREE.Mesh(gs,new THREE.ShaderMaterial({uniforms:uS,vertexShader:VS,fragmentShader:FS_SOL}));g.add(sol);
@@ -146,6 +149,13 @@ const E=G.etages.map((e,i)=>{
   morceaux.forEach(q=>{P.set(q.attributes.position.array,o);N.set(q.attributes.normal.array,o);o+=q.attributes.position.count*3;q.dispose()});
   const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.BufferAttribute(P,3));gm.setAttribute('normal',new THREE.BufferAttribute(N,3));
   const me=new THREE.Mesh(gm,matMur);g.add(me);murs.push(me)}
+ // les meubles en volumes (facultatif) : e.objets = [{n, b:[[x0,y0,x1,y1,bas,haut,couleur],…]}], en points du plan et en pieds
+ if(e.objets&&e.objets.length){const P=[],N=[],C=[],col=new THREE.Color();
+  e.objets.forEach(ob=>ob.b.forEach(b=>{const a=X(b[0]),c=X(b[2]),z0=Z(b[1]),z1=Z(b[3]);
+   const bg=new THREE.BoxGeometry(Math.max(.02,c-a),Math.max(.02,b[5]-b[4]),Math.max(.02,z1-z0)).toNonIndexed();bg.translate((a+c)/2,(b[4]+b[5])/2,(z0+z1)/2);col.set(b[6]||'#8a8a8a');
+   const pp=bg.attributes.position.array,nn=bg.attributes.normal.array;for(let k=0;k<pp.length;k+=3){P.push(pp[k],pp[k+1],pp[k+2]);N.push(nn[k],nn[k+1],nn[k+2]);C.push(col.r,col.g,col.b)}bg.dispose()}));
+  const go=new THREE.BufferGeometry();go.setAttribute('position',new THREE.Float32BufferAttribute(P,3));go.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));go.setAttribute('col',new THREE.Float32BufferAttribute(C,3));
+  g.add(new THREE.Mesh(go,new THREE.ShaderMaterial({uniforms:uM,vertexShader:VS_OBJ,fragmentShader:FS_OBJ})))}
  e.vitres.forEach(v=>{
   let a=X(v[0]),b=Z(v[1]),c=X(v[2]),d=Z(v[3]);if(c-a<.35){const m=(a+c)/2;a=m-.18;c=m+.18}if(d-b<.35){const m=(b+d)/2;b=m-.18;d=m+.18}
   const me=new THREE.Mesh(new THREE.BoxGeometry(c-a,h-.2,d-b),matVitre);me.position.set((a+c)/2,h/2,(b+d)/2);g.add(me);
@@ -250,7 +260,7 @@ function fermer(){$('#fiche').hidden=true;choisi=null}
 $('#fiche .x').addEventListener('click',fermer);
 function fiche(sur,titre,texte,note,img,aller){const f=$('#fiche');f.hidden=false;f.querySelector('span').textContent=sur;f.querySelector('b').textContent=titre;f.querySelector('p').textContent=texte||'';
  f.querySelector('small').textContent=note||'';const im=f.querySelector('img');im.hidden=!img;if(img)im.src=img;const b=f.querySelector('.aller');b.hidden=!aller;b.onclick=aller||null}
-function montrerLum(l){const T=G.types[l.t];fiche(T.n,G.pieces[l.p]||('Pièce '+l.p),T.d,(l.k?l.k+' K. ':'Ambre, très bas. ')+'Emplacement de principe, à marquer sur place.')}
+function montrerLum(l){const T=G.types[l.t];fiche(T.n,G.pieces[l.p]||('Pièce '+l.p),T.d,(T.p?'On pose : '+T.p+' ':'')+(l.k?l.k+' K. ':'Ambre, très bas. ')+'Emplacement de principe, à marquer sur place.')}
 function montrerFort(f){const t=G.forts[f.n-1]||{},o=E[ie],x=o.X(f.x),z=o.Z(f.y);
  fiche('Moment fort '+f.n,t.t||'',t.d||'',t.img?'Image d’ambiance.':'',t.img,o.bloque(x,z)?null:()=>{pos.set(x,o.yb+5.4,z);modeVue('marche');fermer();const c=G.scenes[sc].c;if(c==='nuit'||(c==='cinema'&&f.n!==6))allumer(G.scenes.findIndex(s=>s.c==='soiree'))})}
 // pointeur
@@ -309,7 +319,7 @@ function boucle(t){
   if(av||co){but=null;avancer(av,co)}
   else if(but){const dx=but.x-pos.x,dz=but.z-pos.z,l=Math.hypot(dx,dz);if(l<.4)but=null;else{const p=Math.min(l,11*dt),o=E[ie],nx=pos.x+dx/l*p,nz=pos.z+dz/l*p;let ok=false;
    if(!o.bloque(nx,pos.z)){pos.x=nx;ok=true}if(!o.bloque(pos.x,nz)){pos.z=nz;ok=true}if(!ok)but=null}}
-  cam.fov=72;cam.position.copy(pos);cam.rotation.set(pitch,yaw,0);
+  cam.fov=FOVM;cam.position.copy(pos);cam.rotation.set(pitch,yaw,0);
   if(++nimg%4===0)dessinerMini();
  }else{
   if(auto)orb.az+=dt*.07;
@@ -320,9 +330,9 @@ function boucle(t){
  requestAnimationFrame(boucle);
 }
 etage(0);modeVue('maquette');allumer(0,true);
-// lien direct : #étage,scène,m[,azimut,inclinaison,distance]  ou  #étage,scène,w,x,y,cap[,regard] (x et y en points du plan)
+// lien direct : #étage,scène,m[,azimut,inclinaison,distance]  ou  #étage,scène,w,x,y,cap[,regard[,champ[,hauteur des yeux]]] (x et y en points du plan)
 (function(){const q=location.hash.slice(1).split(',');if(q.length<2||!E[+q[0]])return;etage(+q[0]);if(G.scenes[+q[1]])allumer(+q[1],true);
- if(q[2]==='w'&&q.length>=5){const o=E[ie];modeVue('marche');pos.set(o.X(+q[3]),o.yb+5.4,o.Z(+q[4]));yaw=-(+q[5]||0)*Math.PI/180;pitch=(+q[6]||0)*Math.PI/180}
+ if(q[2]==='w'&&q.length>=5){const o=E[ie];modeVue('marche');pos.set(o.X(+q[3]),o.yb+5.4,o.Z(+q[4]));yaw=-(+q[5]||0)*Math.PI/180;pitch=(+q[6]||0)*Math.PI/180;if(+q[7])FOVM=+q[7];if(+q[8])pos.y=o.yb+(+q[8])}
  else{auto=false;if(q[3])orb.az=+q[3];if(q[4])orb.pol=+q[4];if(q[5])orb.dist=+q[5]}
  $('#accueil').hidden=true})();
 requestAnimationFrame(boucle);
