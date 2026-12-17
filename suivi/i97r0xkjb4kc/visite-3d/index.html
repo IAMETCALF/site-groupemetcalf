@@ -77,16 +77,16 @@ button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
   <button id="b-entrer" type="button">Entrer</button>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="geo.js?v=1797448357"></script>
+<script src="geo.js?v=1797469651"></script>
 <script>
 (function(){
 const G=window.GEO,F=1/G.pt_pied,$=s=>document.querySelector(s);
 const TYPES={
- cab:{c:'#8a5cf0',et:'Câble',g:'cab'},pr:{c:'#2f86e8',et:'Prise',g:'pr'},prc:{c:'#2f86e8',et:'Comptoir',g:'pr'},prp:{c:'#2f86e8',et:'Protégée',g:'pr'},
+ tab:{c:'#1a1a1a',et:'Tableau',g:'tab'}, cab:{c:'#8a5cf0',et:'Câble',g:'cab'},pr:{c:'#2f86e8',et:'Prise',g:'pr'},prc:{c:'#2f86e8',et:'Comptoir',g:'pr'},prp:{c:'#2f86e8',et:'Protégée',g:'pr'},
  sol:{c:'#2f86e8',et:'Plancher',g:'pr'},tv:{c:'#2f86e8',et:'TV',g:'pr'},r120:{c:'#2f86e8',et:'120 V',g:'pr'},r240:{c:'#e0483a',et:'240 V',g:'res'},
  int:{c:'#35a35a',et:'Int.',g:'int'},cmd:{c:'#35a35a',et:'Cmd',g:'int'},conf:{c:'#e08a1a',et:'À voir',g:'conf'}};
-const GROUPES=[['cab','#8a5cf0','Sortie de câble','un câble en attente'],['pr','#2f86e8','Prise ou circuit de 120 V',''],['res','#e0483a','Circuit réservé de 240 V',''],['int','#35a35a','Interrupteur ou commande',''],['conf','#e08a1a','À confirmer','']];
-const NOMS={cab:'Sortie de câble',pr:'Prise',prc:'Prise de comptoir, 20 A',prp:'Prise protégée',sol:'Prise de plancher',tv:'Prise haute et conduit',r120:'Circuit réservé de 120 V',r240:'Circuit réservé de 240 V',int:'Interrupteur',cmd:'Commande',conf:'À confirmer'};
+const GROUPES=[['tab','#1a1a1a','Tableau électrique','un par section'],['cab','#8a5cf0','Sortie de câble','un câble en attente'],['pr','#2f86e8','Prise ou circuit de 120 V',''],['res','#e0483a','Circuit réservé de 240 V',''],['int','#35a35a','Interrupteur ou commande',''],['conf','#e08a1a','À confirmer','']];
+const NOMS={tab:'Tableau électrique',cab:'Sortie de câble',pr:'Prise',prc:'Prise de comptoir, 20 A',prp:'Prise protégée',sol:'Prise de plancher',tv:'Prise haute et conduit',r120:'Circuit réservé de 120 V',r240:'Circuit réservé de 240 V',int:'Interrupteur',cmd:'Commande',conf:'À confirmer'};
 const rendu=new THREE.WebGLRenderer({canvas:$('#vue'),antialias:true});
 rendu.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xcfd6dc);
