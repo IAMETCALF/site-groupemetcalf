@@ -89,7 +89,7 @@ button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
   <button id="b-entrer" type="button">Allumer</button>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="geo.js?v=1797454526"></script>
+<script src="geo.js?v=1797474696"></script>
 <script>
 (function(){
 const G=window.GEO,F=1/G.pt_pied,$=s=>document.querySelector(s);
@@ -127,7 +127,7 @@ const E=G.etages.map((e,i)=>{
  const [x0,y0,x1,y1]=e.boite,W=(x1-x0)*F,D=(y1-y0)*F,g=new THREE.Group(),X=x=>(x-x0)*F,Z=y=>(y-y0)*F,h=e.h,yb=i?G.etages[0].h+G.dalle:0;
  g.position.y=yb;
  const plan=tex(e.img);plan.anisotropy=rendu.capabilities.getMaxAnisotropy();
- const lums=G.scenes.map(s=>tex('lum-'+i+'-'+s.c+'.jpg?v=1797454526'));
+ const lums=G.scenes.map(s=>tex('lum-'+i+'-'+s.c+'.jpg?v=1797474696'));
  const uni=()=>({tA:{value:lums[0]},tB:{value:lums[0]},mixv:UMIX,dim:{value:new THREE.Vector2(W,D)},amb:AMB,plan:{value:plan},uni:UNI,vide:{value:VIDE},trou:{value:0},yb:{value:yb},hh:{value:h}});
  const uS=uni(),uM=uni(),uP=uni();uS.trou.value=i?1:0;uP.trou.value=i?0:1;
  const gs=new THREE.PlaneGeometry(W,D);gs.rotateX(-Math.PI/2);gs.translate(W/2,0,D/2);
