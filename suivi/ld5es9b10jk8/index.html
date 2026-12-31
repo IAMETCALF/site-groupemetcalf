@@ -1,0 +1,323 @@
+<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>7049-7051 Saint-Urbain · Dossier ascenseur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--nuit:#0e1826;--nuit2:#16263b;--ligne:#d9dee6;--encre:#17202b;--gris:#5b6675;--papier:#f6f7f9;--blanc:#fff;--vert:#1f8a4c;--rouge:#c2331f;--orange:#d9730d;--bleu:#2563eb;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Jost,system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--encre);background:var(--papier)}
+a{color:var(--bleu)}h1,h2,h3{line-height:1.15;margin:0}
+.bandeau{background:var(--nuit);color:#fff;padding:34px 22px 26px;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px}
+.bandeau>div,.wrap,nav ul{max-width:1180px;margin:0 auto}
+.marque{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8fb4ff}
+.bandeau h1{font-size:clamp(30px,5vw,50px);font-weight:600;margin:8px 0 10px}
+.bandeau p{max-width:760px;color:#c8d3e2;margin:0}
+.meta{font-family:var(--mono);font-size:12.5px;color:#8a99ad;margin-top:14px}
+nav{position:sticky;top:0;z-index:9;background:rgba(14,24,38,.96);border-top:1px solid #22344d}
+nav ul{list-style:none;padding:0 16px;display:flex;gap:4px;overflow-x:auto}
+nav a{display:block;padding:11px 10px;color:#c8d3e2;text-decoration:none;font-size:15px;white-space:nowrap}nav a:hover{color:#fff}
+.wrap{padding:0 22px 70px}
+.alerte{margin:22px 0 0;border-left:5px solid var(--rouge);background:#fdf0ee;padding:14px 18px;font-size:17px}
+.alerte b{color:var(--rouge)}
+section{padding-top:54px}
+.num{font-family:var(--mono);font-size:13px;color:var(--gris);letter-spacing:.1em}
+h2{font-size:clamp(25px,3.4vw,34px);font-weight:600;margin:4px 0 6px}
+.sous{color:var(--gris);margin:0 0 20px;max-width:820px}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tuile{background:var(--blanc);border:1px solid var(--ligne);padding:14px 14px 12px}
+.tuile b{font-family:var(--mono);font-size:27px;font-weight:600;display:block;line-height:1.1}
+.tuile b small{font-size:14px;font-weight:400;color:var(--gris)}
+.tuile span{font-size:14.5px;color:var(--gris);display:block;margin-top:4px}
+.tuile.att b{color:var(--orange)}
+.parcours{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--ligne);background:var(--blanc)}
+.parcours li{padding:12px 14px;border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.parcours b{display:block;font-weight:600}.parcours span{font-size:14.5px;color:var(--gris)}
+.et{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px;margin-bottom:5px;background:#e8ebf0;color:var(--gris)}
+.et.fait{background:#e2f3e8;color:var(--vert)}.et.cours{background:#e3ecff;color:var(--bleu)}.et.att{background:#fdeedd;color:var(--orange)}
+/* maquette */
+#atelier{background:var(--nuit);border:1px solid #22344d;position:relative;color:#fff}
+#scene{width:100%;height:min(74vh,720px);min-height:440px;display:block;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#atelier:fullscreen{display:flex;flex-direction:column}#atelier:fullscreen #scene{height:auto;flex:1;min-height:0}
+.barre{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid #22344d;align-items:center}
+.barre button,.etapes button{font:inherit;font-size:14.5px;color:#dbe5f3;background:#1b2c44;border:1px solid #2c4366;padding:6px 11px;cursor:pointer;border-radius:3px}
+.barre button:hover,.etapes button:hover{background:#243a59}
+.barre button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.barre .sep{flex:1}
+.barre .jouer{background:#fff;color:var(--nuit);border-color:#fff;font-weight:600}
+.etapes{display:flex;gap:4px;padding:10px;overflow-x:auto;border-top:1px solid #22344d}
+.etapes button{white-space:nowrap;font-size:13.5px}.etapes button.on{background:#fff;color:var(--nuit);border-color:#fff;font-weight:600}
+.etapes button.vu{border-color:#3d6fc4}
+#texte{background:#0a1320;border-left:4px solid #8fb4ff;border-top:1px solid #22344d;padding:12px 16px;min-height:112px}#texte p{max-width:900px}
+#texte .qui{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8fb4ff}
+#texte h3{font-size:21px;font-weight:600;margin:2px 0 4px}#texte p{margin:0;font-size:15.5px;color:#d5dfec}
+#fiche{position:absolute;top:62px;right:12px;max-width:340px;background:rgba(255,255,255,.97);color:var(--encre);padding:12px 14px;display:none;font-size:14.5px;max-height:46vh;overflow:auto}
+#fiche.on{display:block}#fiche h3{font-size:18px;margin-bottom:2px}#fiche .qui{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+#fiche ul{margin:6px 0 0;padding-left:18px}#fiche li{margin:3px 0}#fiche button{float:right;border:0;background:none;font-size:20px;cursor:pointer;line-height:1;color:var(--gris)}
+.aide{font-size:14px;color:var(--gris);margin:8px 0 0}
+.pieces{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pieces button{font:inherit;font-size:14.5px;background:var(--blanc);border:1px solid var(--ligne);padding:5px 10px;cursor:pointer;border-radius:3px}.pieces button:hover{border-color:var(--bleu);color:var(--bleu)}
+/* fiches */
+.metiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.metier{background:var(--blanc);border:1px solid var(--ligne);border-top:4px solid var(--nuit);padding:16px 18px}
+.metier h3{font-size:21px;font-weight:600}.metier .quand{font-family:var(--mono);font-size:12px;color:var(--gris);margin:3px 0 8px}
+.metier ul{margin:0;padding-left:19px}.metier li{margin:5px 0}
+.metier .non{margin-top:10px;padding:8px 10px;background:#fdf0ee;border-left:3px solid var(--rouge);font-size:15.5px}
+.cote{font-family:var(--mono);font-weight:600;white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:var(--blanc);border:1px solid var(--ligne)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ligne);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:400;background:#eef1f5}
+.tab{overflow-x:auto}
+.ouverts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.ouverts div{background:var(--blanc);border:1px solid var(--ligne);padding:14px 16px}
+.ouverts h3{font-size:18px;font-weight:600;margin-bottom:6px}.ouverts ol,.ouverts ul{margin:0;padding-left:20px}.ouverts li{margin:4px 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+figure{margin:0;background:var(--blanc);border:1px solid var(--ligne)}
+figure a{display:block;background:#fff}figure img{width:100%;height:210px;object-fit:contain;display:block;background:#fff}
+figure.amb img{object-fit:cover}
+figcaption{padding:10px 12px;font-size:14.5px;color:var(--gris);border-top:1px solid var(--ligne)}figcaption b{display:block;color:var(--encre);font-weight:600;font-size:15.5px}
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.docs li{background:var(--blanc);border:1px solid var(--ligne);padding:13px 16px}.docs a{font-weight:600;text-decoration:none}.docs a:hover{text-decoration:underline}
+.docs span{display:block;color:var(--gris);font-size:14.5px}
+footer{border-top:1px solid var(--ligne);margin-top:60px;padding-top:16px;color:var(--gris);font-size:14px}
+#vis{position:fixed;inset:0;background:rgba(9,14,22,.94);display:none;place-items:center;z-index:30;cursor:zoom-out;padding:12px}
+#vis.on{display:grid}#vis img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+@media (max-width:760px){body{font-size:16px}.wrap{padding:0 14px 60px}.bandeau{padding:26px 14px 22px}#fiche{left:12px;max-width:none;max-height:38vh}#texte{min-height:150px}#texte h3{font-size:18px}#texte p{font-size:14.5px}#scene{height:68vh}}
+</style></head><body>
+<div class="bandeau"><div><div class="marque">Groupe Metcalf · Dossier ascenseur</div>
+<h1>7049-7051, rue Saint-Urbain</h1>
+<p>Tout ce qu'il faut pour bâtir le puits et recevoir l'ascenseur Savaria Eclipse, deux arrêts : la maquette, le film de la séquence, une fiche par métier, les demandes du client et les dessins de Savaria. C'est ici qu'on réunit les décisions.</p>
+<div class="meta">Mis à jour le 31 décembre 2026 · dimensions en pouces · source : dessin préliminaire Savaria 1251531-0</div></div></div>
+<nav><ul><li><a href="#essentiel">L'essentiel</a></li><li><a href="#maquette">Maquette et film</a></li><li><a href="#metiers">Par métier</a></li><li><a href="#demandes">Demandes du client</a></li><li><a href="#ouverts">Points ouverts</a></li><li><a href="#dessins">Dessins</a></li><li><a href="#documents">Documents</a></li></ul></nav>
+<div class="wrap">
+<div class="alerte"><b>Avant de couper.</b> La largeur finie de 50 ½ po est sûre. La longueur de 57 po a été demandée à Savaria le 16 décembre et n'est pas encore confirmée : ne rien couper plus long que 57 po avant sa réponse. On peut agrandir une ouverture, pas la refermer.</div>
+
+<section id="essentiel"><div class="num">01</div><h2>L'essentiel</h2>
+<p class="sous">Les mesures qui commandent tout le reste. Le puits se mesure fini, de gypse à gypse.</p>
+<div class="tuiles"><div class="tuile "><b>50 ½ <small>po</small></b><span>largeur finie du puits</span></div><div class="tuile att"><b>57 <small>po</small></b><span>longueur finie demandée, à confirmer</span></div><div class="tuile "><b>8 <small>po</small></b><span>fosse sous le plancher fini</span></div><div class="tuile att"><b>132 <small>po</small></b><span>course au dessin, à mesurer sur place</span></div><div class="tuile "><b>96 <small>po</small></b><span>libres au-dessus du plancher de l'étage</span></div><div class="tuile "><b>236 <small>po</small></b><span>hauteur totale du puits</span></div><div class="tuile "><b>36 <small>po</small></b><span>ouverture libre des portes</span></div><div class="tuile "><b>950 <small>lb</small></b><span>capacité, à 40 pieds par minute</span></div></div>
+<ul class="parcours"><li><span class="et fait">Fait</span><b>Commande</b><span>Soumission révisée signée le 11 novembre</span></li><li><span class="et att">On attend Savaria</span><b>Dessins propres au projet</b><span>Puits de 50 ½ × 57 po demandé le 16 décembre</span></li><li><span class="et cours">Commencé</span><b>Fosse et puits</b><span>Ouverture du béton commencée le 30 décembre</span></li><li><span class="et ">À venir</span><b>Mesure et fabrication</b><span>10 à 12 semaines après la mesure du puits</span></li><li><span class="et ">À venir</span><b>Installation et mise en marche</b><span>Environ une semaine, puis les portes et les serrures</span></li></ul></section>
+
+<section id="maquette"><div class="num">02</div><h2>La maquette et le film</h2>
+<p class="sous">Le puits aux vraies dimensions, posé sur le plan 0.2.10 aux deux étages. Appuie sur « Jouer le film » pour voir la séquence se bâtir, étape par étape. Tourne avec le doigt ou la souris, pince ou roule pour approcher, touche une pièce pour lire ses cotes.</p>
+<div id="atelier">
+<div class="barre"><button class="jouer" id="jouer">▶ Jouer le film</button><button id="coupe" class="on">Murs coupés</button><button id="cotes" class="on">Cotes</button><button id="etage" class="on">Plancher de l'étage</button><button id="monter">Faire monter la cabine</button><span class="sep"></span><button id="vues">Vue suivante</button><button id="plein">Plein écran</button></div>
+<canvas id="scene"></canvas>
+<div id="fiche"></div><div id="texte"><div class="qui"></div><h3></h3><p></p></div>
+<div class="etapes" id="etapes"></div>
+</div>
+<p class="aide">Les hauteurs de plancher et l'épaisseur des murs sont indicatives. Le côté du rail, l'axe du rail et l'endroit du contrôleur sont montrés comme au dessin préliminaire : Savaria doit les confirmer.</p>
+<div class="pieces" id="pieces"></div></section>
+
+<section id="metiers"><div class="num">03</div><h2>Une fiche par métier</h2>
+<p class="sous">Quoi faire, à quelle cote, et avant quelle étape. En cas de doute sur une mesure, on arrête et on appelle Groupe Metcalf.</p>
+<div class="metiers"><div class="metier"><h3>Béton et démolition</h3><div class="quand">Étape 2 · avant la mesure de Savaria</div><ul><li>Fosse de <span class="cote">8 po</span> sous le plancher fini du rez-de-chaussée, sur toute l'empreinte du puits, de niveau.</li><li>Le fond porte <span class="cote">6 400 lb</span> (2 909 kg), choc compris.</li><li>Largeur finie du puits : <span class="cote">50 ½ po</span>. Longueur finie : <span class="cote">57 po</span> au plus pour l'instant.</li><li>Les cotes partent des murs finis, gypse posé. Ajouter l'épaisseur des murs : 4 ½ po montrés, à valider.</li><li>Du côté de la porte, le plancher vient jusqu'au seuil.</li></ul><div class="non">On ne coule pas la fosse avant les dessins de Savaria propres au projet et l'avis de l'ingénieur.</div></div><div class="metier"><h3>Charpente</h3><div class="quand">Étape 2 · avec l'ingénieur en structure</div><ul><li>Mur porteur du rail : deux colonnes de 2 × 10 doublés avec un contreplaqué de ½ po, à <span class="cote">18 ½ po</span> de chaque côté de l'axe du rail, sur les deux étages, et un fond de clouage dans l'axe. Ou en acier, au choix de l'ingénieur.</li><li>Du solide derrière les 7 supports du rail, à <span class="cote">39</span>, <span class="cote">71</span>, <span class="cote">103</span>, <span class="cote">135</span>, <span class="cote">167</span>, <span class="cote">199</span> et <span class="cote">218 po</span> du fond de la fosse. Chaque support fait 39 po de large.</li><li>Les autres murs d'équerre et d'aplomb : <span class="cote">½ po</span> d'écart au plus, de bas en haut.</li><li>Ouverture du plancher de l'étage : de la grandeur du puits avec ses murs, charpente reprise selon l'ingénieur, ceinture de bois plein d'au moins <span class="cote">3 po</span>.</li><li>Linteaux des deux portes. Ouverture libre de <span class="cote">36 po</span>, axe de l'entrée à <span class="cote">29 ¼ po</span> du mur du rail. Montants de 2 × 4 au plus autour des portes.</li><li><span class="cote">96 po</span> libres au-dessus du plancher fini de l'étage, et la trappe de 6 ½ × 6 ½ po en haut.</li></ul><div class="non">Aucun tuyau, aucun fil et aucun conduit étranger dans le puits.</div></div><div class="metier"><h3>Électricien</h3><div class="quand">Étape 4 · avant le filage de Savaria</div><ul><li>Circuit réservé de <span class="cote">240 V</span> monophasé, avec mise à la terre : sectionneur verrouillable à 2 pôles de <span class="cote">30 A</span>, fusibles temporisés de <span class="cote">20 A</span>.</li><li>Circuit réservé de <span class="cote">115 V</span> : sectionneur verrouillable de <span class="cote">15 A</span>, pour l'éclairage de la cabine.</li><li>Les deux sectionneurs à vue du contrôleur ou à côté, en place avant la livraison.</li><li>À côté du contrôleur : une prise de téléphone, avec la ligne en service pour la mise en marche, et une prise réseau.</li><li>Éclairage de 100 lux au contrôleur, interrupteur à <span class="cote">18 po</span> de l'accès.</li><li>Au bas du puits : éclairage d'entretien protégé, interrupteur et prise protégée (DDFT), à <span class="cote">6 po</span> de la face du gypse.</li><li>Contrôleur : <span class="cote">24,4 × 23 × 6,7 po</span>. Endroit à fixer : dans le puits entre les guides, ou à distance sur un mur solide.</li></ul><div class="non">Rien d'autre ne passe dans le puits. Qui fournit les sectionneurs : à confirmer avec Savaria avant d'acheter.</div></div><div class="metier"><h3>Gypse et peinture</h3><div class="quand">Étape 6 · après l'inspection de Savaria</div><ul><li>Largeur finie du puits : <span class="cote">50 ½ po</span>, de gypse à gypse. On la vérifie avant de fermer.</li><li>Gypse selon la résistance au feu exigée par le Code.</li><li>L'intérieur du puits est tiré, fini et peint avant l'arrivée de l'ascenseur.</li></ul><div class="non">On ne ferme aucun mur du puits avant que Savaria ait passé ses fils et donné son accord.</div></div><div class="metier"><h3>Portes et finition</h3><div class="quand">Étape 8 · après la cabine</div><ul><li>Une porte battante à âme pleine de <span class="cote">1 ¾ po</span> à chaque étage : obligatoire.</li><li>Face arrière de la porte à <span class="cote">¾ po</span> au plus du puits.</li><li>Savaria pose sa serrure à <span class="cote">80 po</span> du plancher, quelle que soit la hauteur de la porte. La poignée est obligatoire.</li><li>Charnières à gauche au dessin préliminaire : à confirmer.</li><li>Plancher de la cabine : fond de contreplaqué de ¾ po livré, <span class="cote">¾ po</span> prévu pour le revêtement, que nous posons.</li></ul><div class="non">Le modèle des portes n'est pas encore choisi : on ne commande rien.</div></div><div class="metier"><h3>Savaria</h3><div class="quand">Étapes 1, 3, 5, 7 et 9</div><ul><li>Dessins propres au projet, à approuver ensemble.</li><li>Mesure du puits et de la course, dessins finaux, fabrication : 10 à 12 semaines.</li><li>Filage et inspection de la structure, avant le gypse.</li><li>Rail, moteur, cabine et barrière : environ une semaine sur place.</li><li>Serrures, essais, formation et remise.</li></ul></div></div></section>
+
+<section id="demandes"><div class="num">04</div><h2>Les demandes du client et les réponses de Savaria</h2>
+<p class="sous">Ce que le client a demandé, ce que Savaria a répondu et où chaque point en est.</p>
+<div class="tab"><table><thead><tr><th>Demande du client</th><th>État</th><th>Réponse</th></tr></thead><tbody><tr><td><b>Une seule porte</b><br><span style="color:var(--gris);font-size:14.5px">5 novembre</span></td><td><span class="et fait">Confirmé</span></td><td>C'est la configuration commandée : on entre et on sort du même côté aux deux étages (dessin 1251531-0).</td></tr><tr><td><b>Le tableau de commande régulier</b><br><span style="color:var(--gris);font-size:14.5px">5 novembre</span></td><td><span class="et fait">Confirmé</span></td><td>C'est ce que dit la soumission révisée. Le dessin préliminaire montre encore l'écran tactile : à corriger au prochain jeu de dessins.</td></tr><tr><td><b>La mécanique sous l'escalier</b><br><span style="color:var(--gris);font-size:14.5px">5 novembre</span></td><td><span class="et att">À fixer</span></td><td>Il n'y a pas de salle mécanique : le moteur est en haut du puits. Il reste à loger le contrôleur et ses deux sectionneurs. Sous l'escalier, la hauteur manque. Savaria permet de le mettre dans le puits, entre les guides, ou à distance sur un mur solide.</td></tr><tr><td><b>Une cabine plus courte</b><br><span style="color:var(--gris);font-size:14.5px">11 décembre</span></td><td><span class="et att">On attend Savaria</span></td><td>Demande précisée le 16 décembre, avec un dessin : puits fini de 50 ½ × 57 po, cabine d'environ 36 × 50 po. Savaria doit donner sa recommandation.</td></tr><tr><td><b>Pouvoir passer à côté de l'ascenseur</b><br><span style="color:var(--gris);font-size:14.5px">4 décembre</span></td><td><span class="et att">À fixer</span></td><td>Le plan dessine l'ascenseur à 4 pi de large. Le vrai puits fait 50 ½ po à l'intérieur, environ 5 pi avec ses murs. Devant la porte, il reste environ 72 po jusqu'au mur d'en face avec le puits de 57 po.</td></tr></tbody></table></div></section>
+
+<section id="ouverts"><div class="num">05</div><h2>Les points ouverts</h2>
+<p class="sous">Ce qui n'est pas encore fixé, et qui doit le fixer. Rien n'est coulé ni fermé sur une cote de cette liste.</p>
+<div class="ouverts"><div><h3>À confirmer par Savaria</h3><ol><li>Le puits fini de 50 ½ × 57 po.</li><li>La cabine hors tout pour ce puits.</li><li>L'axe du rail (à 36 po du devant sur le dessin de 67 po).</li><li>Le côté du rail et le sens d'ouverture des portes.</li><li>La fosse de 8 po.</li><li>L'endroit du contrôleur, et qui fournit les sectionneurs.</li><li>Le tableau de commande régulier aux dessins.</li></ol></div><div><h3>À valider par l'ingénieur en structure</h3><ul><li>Le mur porteur du rail : en bois ou en acier.</li><li>L'ouverture dans le plancher de l'étage.</li><li>Le fond de la fosse.</li></ul></div><div><h3>À choisir par le client</h3><ul><li>Le modèle des portes palières.</li><li>Les murs et le plancher de la cabine.</li><li>La place à garder autour de l'ascenseur.</li></ul></div><div><h3>À mesurer par nous</h3><ul><li>Les 96 po libres en haut du puits, à l'endroit exact.</li><li>La course réelle, de plancher fini à plancher fini.</li></ul></div></div></section>
+
+<section id="dessins"><div class="num">06</div><h2>Les dessins</h2>
+<p class="sous">Touche un dessin pour l'agrandir. Ceux de Savaria sont préliminaires : ils seront refaits pour le projet une fois la cabine fixée.</p>
+<div class="figs"><figure class=""><a class="zoom" href="img/puits-a-couper_2200.jpg"><img loading="lazy" src="img/puits-a-couper_900.jpg" alt="Notre dessin du puits à couper (30 déc.)"></a><figcaption><b>Notre dessin du puits à couper (30 déc.)</b>Vue en plan, coupe et mesures pour le puits de 50 ½ × 57 po demandé. Le 67 po commandé est en pointillé.</figcaption></figure><figure class=""><a class="zoom" href="img/zone-plan_2200.jpg"><img loading="lazy" src="img/zone-plan_900.jpg" alt="La zone de l&#x27;ascenseur dans le plan 0.2.10"></a><figcaption><b>La zone de l'ascenseur dans le plan 0.2.10</b>Le vrai puits tracé sur le plan, aux deux étages. La porte est au nord.</figcaption></figure><figure class=""><a class="zoom" href="img/plan-gaine_2200.jpg"><img loading="lazy" src="img/plan-gaine_900.jpg" alt="Le puits vu de haut (Savaria)"></a><figcaption><b>Le puits vu de haut (Savaria)</b>Puits fini de 50 ½ × 67 po pour la cabine de 36 × 60 po. Le rail prend 10 ½ po d'un côté, la cabine passe à 2 ½ po du mur d'en face.</figcaption></figure><figure class=""><a class="zoom" href="img/coupe_2200.jpg"><img loading="lazy" src="img/coupe_900.jpg" alt="Le puits en coupe (Savaria)"></a><figcaption><b>Le puits en coupe (Savaria)</b>Fosse de 8 po, course de 132 po, 96 po au-dessus de l'étage : 236 po. Sept supports de rail, le moteur en haut.</figcaption></figure><figure class=""><a class="zoom" href="img/mur-porteur_2200.jpg"><img loading="lazy" src="img/mur-porteur_900.jpg" alt="Le mur porteur du rail (Savaria)"></a><figcaption><b>Le mur porteur du rail (Savaria)</b>Deux colonnes de 2 × 10 doublés, à 18 ½ po de chaque côté de l'axe du rail, ou une structure d'acier. À valider par l'ingénieur.</figcaption></figure><figure class=""><a class="zoom" href="img/controleur_2200.jpg"><img loading="lazy" src="img/controleur_900.jpg" alt="Le contrôleur et ses sectionneurs (Savaria)"></a><figcaption><b>Le contrôleur et ses sectionneurs (Savaria)</b>Boîtier mural, deux sectionneurs, prise de téléphone, prise protégée et prise réseau. Dégagement demandé : 48 po devant.</figcaption></figure><figure class=""><a class="zoom" href="img/fosse-electricite_2200.jpg"><img loading="lazy" src="img/fosse-electricite_900.jpg" alt="L&#x27;électricité au bas du puits (Savaria)"></a><figcaption><b>L'électricité au bas du puits (Savaria)</b>Éclairage d'entretien, interrupteur et prise protégée sur un circuit réservé, à 6 po de la face du gypse.</figcaption></figure><figure class=""><a class="zoom" href="img/porte-paliere_2200.jpg"><img loading="lazy" src="img/porte-paliere_900.jpg" alt="Une porte palière affleurante (Savaria)"></a><figcaption><b>Une porte palière affleurante (Savaria)</b>Exemple de Savaria, avec la serrure encastrée dans le haut du cadre.</figcaption></figure></div>
+<h3 style="margin:34px 0 4px;font-size:21px">Pour se faire une idée</h3>
+<p class="sous">Images d'ambiance générées à partir des photos du chantier et des dessins de Savaria. Ce ne sont pas des photos et les proportions sont approximatives : les cotes exactes sont celles des dessins.</p>
+<div class="figs"><figure class="amb"><a class="zoom" href="img/ambiance-1.jpg"><img loading="lazy" src="img/ambiance-1.jpg" alt="La porte ouverte et la cabine"></a><figcaption><b>La porte ouverte et la cabine</b>On entre par le bout : 36 po de large. Finis de la commande : mélamine, plafond blanc à quatre encastrés, main courante en inox.</figcaption></figure><figure class="amb"><a class="zoom" href="img/ambiance-2.jpg"><img loading="lazy" src="img/ambiance-2.jpg" alt="Le puits en coupe, sur les deux étages"></a><figcaption><b>Le puits en coupe, sur les deux étages</b>Le rail est fixé à un seul mur, du fond de la fosse jusqu'en haut. Le moteur est en haut du rail : pas de salle mécanique.</figcaption></figure><figure class="amb"><a class="zoom" href="img/ambiance-4.jpg"><img loading="lazy" src="img/ambiance-4.jpg" alt="Le puits à bâtir, avant l&#x27;arrivée de Savaria"></a><figcaption><b>Le puits à bâtir, avant l'arrivée de Savaria</b>La fosse, le mur du rail renforcé sur toute la hauteur (montré en bois) et les autres murs.</figcaption></figure><figure class="amb"><a class="zoom" href="img/ambiance-5.jpg"><img loading="lazy" src="img/ambiance-5.jpg" alt="Le contrôleur, s&#x27;il va dans le garage"></a><figcaption><b>Le contrôleur, s'il va dans le garage</b>Le boîtier et ses deux sectionneurs sur le mur, avec le dégagement devant. L'endroit reste à fixer.</figcaption></figure></div></section>
+
+<section id="documents"><div class="num">07</div><h2>Les documents</h2>
+<p class="sous">Les fiches complètes, à télécharger.</p>
+<ul class="docs"><li><a href="documents/puits-a-couper-dessin-technique-2026-12-30.pdf">Notre dessin technique du puits à couper</a><span>1 feuille, 30 déc. 2026 : plan, coupe, mesures, mur du rail, ce que Savaria doit confirmer.</span></li><li><a href="documents/zone-ascenseur-plan-0-2-10-2026-12-30.pdf">La zone de l'ascenseur dans le plan 0.2.10</a><span>1 feuille, 30 déc. 2026 : rez-de-chaussée et étage, avec le vrai puits.</span></li><li><a href="documents/savaria-dessins-preliminaires-1251531-0.pdf">Dessins préliminaires de Savaria (1251531-0)</a><span>6 feuilles : plan, coupe, fiche technique, mur porteur, portes, tableau de commande. Entrée du même côté.</span></li><li><a href="documents/savaria-annexe-construction-eclipse.pdf">Annexe de construction Eclipse (Savaria)</a><span>8 pages : mur porteur, électricité, fosse, portes affleurantes.</span></li></ul></section>
+
+<footer>Groupe Metcalf inc. · RBQ 5854-2408-01 · info@groupemetcalf.com · Document de chantier : les mesures finales sont celles des dessins de Savaria propres au projet, et la structure est à valider par l'ingénieur.</footer>
+</div>
+<div id="vis"><img alt=""></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+var DONNEES = {"etapes": [{"court": "Le bâtiment", "qui": "Où ça va", "titre": "L'ascenseur dans le bâtiment", "vue": [-2.35, 0.62, 560, 25.25, 60, -28.5], "duree": 8, "texte": "Au rez-de-chaussée, près de l'entrée 7. À l'étage, près de la circulation 18. La porte est du côté nord, aux deux étages. En vert, le puits de 50 ½ × 57 po. En rouge, ce que le puits de 67 po commandé prendrait en plus."}, {"court": "Dessins", "qui": "Savaria", "titre": "Les dessins propres au projet", "vue": [-2.35, 0.4, 440, 25.25, 70, -28.5], "duree": 8, "texte": "Savaria refait ses dessins avec la cabine finale, le côté du rail, le sens des portes et l'endroit du contrôleur. On les approuve avant de couler la fosse. En vert : le volume de la cabine demandée, à confirmer."}, {"court": "Fosse et puits", "qui": "Groupe Metcalf, avec l'ingénieur", "titre": "La fosse et le puits bruts", "vue": [-2.2, 0.3, 520, 25.25, 100, -28.5], "duree": 9, "texte": "Fosse de 8 po, ouverture dans le plancher de l'étage, mur porteur du rail avec ses deux colonnes, les autres murs d'aplomb à ½ po près, et les linteaux des deux portes."}, {"court": "Mesure", "qui": "Savaria", "titre": "La mesure du puits et les dessins finaux", "vue": [-2.5, 0.26, 590, 25.25, 105, -28.5], "duree": 8, "texte": "Savaria mesure le puits et la course réelle, produit les dessins finaux à signer et lance la fabrication : 10 à 12 semaines."}, {"court": "Électricité", "qui": "Électricien", "titre": "L'électricité", "vue": [-2.0, 0.22, 260, 25.25, 22, -28.5], "duree": 8, "texte": "Deux circuits réservés et leurs sectionneurs près du contrôleur, une prise de téléphone et une prise réseau. Au bas du puits : une lumière, son interrupteur et une prise protégée."}, {"court": "Filage", "qui": "Savaria", "titre": "Le filage de Savaria et l'inspection", "vue": [-2.1, 0.25, 480, 25.25, 110, -28.5], "duree": 7, "texte": "Savaria passe ses fils dans le puits encore ouvert et vérifie la structure. Rien n'est fermé avant son accord."}, {"court": "Gypse", "qui": "Groupe Metcalf", "titre": "Le gypse, les joints et la peinture", "vue": [-2.6, 0.3, 540, 25.25, 105, -28.5], "duree": 7, "texte": "L'intérieur du puits est fermé, fini et peint avant l'arrivée de l'ascenseur. Largeur finie : 50 ½ po, de gypse à gypse."}, {"court": "Installation", "qui": "Savaria", "titre": "La livraison et l'installation", "vue": [-2.15, 0.3, 480, 25.25, 120, -28.5], "duree": 9, "texte": "Sept supports sur le mur porteur, le rail en trois longueurs, le moteur en haut, puis la cabine et sa barrière. Environ une semaine sur place."}, {"court": "Portes", "qui": "Groupe Metcalf", "titre": "Les portes palières", "vue": [-2.95, 0.16, 450, 25.25, 95, -28.5], "duree": 7, "texte": "Une porte battante à âme pleine par étage, posée et peinte une fois la cabine en place, à ¾ po au plus du puits."}, {"court": "Mise en marche", "qui": "Savaria", "titre": "Les serrures, les essais et la remise", "vue": [-2.5, 0.26, 540, 25.25, 100, -28.5], "duree": 28, "texte": "Savaria pose ses serrures à 80 po du plancher et fait les essais. La ligne téléphonique doit être en service. 950 lb, 40 pieds par minute."}], "pieces": {"empreinte": {"titre": "L'empreinte du puits", "qui": "Plan 0.2.10", "lignes": ["En vert : 50 ½ × 57 po finis, demandé le 16 décembre.", "En rouge : ce que le puits de 67 po commandé prendrait en plus, vers le palier.", "Devant la porte : environ 72 po jusqu'au mur d'en face avec 57 po, environ 62 po avec 67 po.", "La position exacte se fixe avec le dessin d'installation de Savaria."]}, "fosse": {"titre": "La fosse", "qui": "Béton", "vue": [-2.2, 0.5, 240, 25.25, 0, -28.5], "lignes": ["8 po sous le plancher fini du rez-de-chaussée.", "Sur toute l'empreinte du puits, de niveau.", "Le fond porte 6 400 lb (2 909 kg), choc compris.", "On ne coule pas avant les dessins de Savaria propres au projet."]}, "ouverture": {"titre": "L'ouverture du plancher de l'étage", "qui": "Charpente, avec l'ingénieur", "vue": [-2.3, 0.55, 300, 25.25, 130, -28.5], "lignes": ["De la grandeur du puits avec ses murs.", "La charpente coupée est reprise autour de l'ouverture, selon l'ingénieur.", "Ceinture de bois plein d'au moins 3 po d'épaisseur au niveau du plancher."]}, "murrail": {"titre": "Le mur porteur du rail", "qui": "Charpente, avec l'ingénieur", "vue": [-1.75, 0.2, 420, 25.25, 105, -28.5], "lignes": ["Tout l'ascenseur s'accroche à ce seul mur, sur les deux étages.", "En bois : deux colonnes de 2 × 10 doublés avec un contreplaqué de ½ po, à 18 ½ po de chaque côté de l'axe du rail, et un fond de clouage dans l'axe.", "En acier : des plaques de 50 × 10 po ou deux colonnes de 4 × 6.", "Efforts du rail au dessin de Savaria : 304 lbf et 194 lbf; 152 lb d'arrachement par ancrage.", "À valider par l'ingénieur en structure avant de monter le mur.", "Le côté du rail et son axe restent à confirmer par Savaria."]}, "murs": {"titre": "Les autres murs du puits", "qui": "Charpente, puis gypse", "lignes": ["D'équerre et d'aplomb : ½ po d'écart au plus, de bas en haut.", "Largeur finie : 50 ½ po, de gypse à gypse.", "Longueur finie : 57 po demandés, pas encore confirmés.", "Aucun tuyau ni fil étranger dans le puits.", "Montants de 2 × 4 au plus autour des portes.", "Gypse selon la résistance au feu exigée par le Code."]}, "linteaux": {"titre": "Les linteaux des portes", "qui": "Charpente", "lignes": ["Fournis et posés par nous : le cadre de la porte ne porte pas le mur au-dessus.", "Ouverture libre de 36 po.", "Axe de l'entrée à 29 ¼ po du mur du rail, le même aux deux étages."]}, "trappe": {"titre": "La trappe du haut", "qui": "Savaria", "vue": [-2.9, 0.25, 230, 25.25, 200, -28.5], "lignes": ["6 ½ × 6 ½ po, verrouillable, fournie par Savaria.", "En haut du puits, près du moteur : elle sert à descendre la cabine à la main."]}, "elecfosse": {"titre": "L'électricité au bas du puits", "qui": "Électricien", "vue": [-2.0, 0.3, 210, 25.25, 25, -28.5], "lignes": ["Éclairage d'entretien protégé, interrupteur et prise protégée (DDFT).", "Sur un circuit réservé, à l'étage du bas.", "À 6 po de la face du gypse. 100 lux au moins.", "Position exacte : annexe de Savaria."]}, "controleur": {"titre": "Le contrôleur", "qui": "Électricien et Savaria", "vue": [-2.0, 0.22, 230, 25.25, 25, -28.5], "lignes": ["Boîtier de 24,4 po de large, 23 po de haut et 6,7 po de profond.", "Deux endroits permis par Savaria : dans le puits, sur le mur du rail entre les deux guides, ou à distance sur un mur solide. Endroit à fixer.", "240 V monophasé sur circuit réservé : sectionneur verrouillable à 2 pôles de 30 A, fusibles temporisés de 20 A.", "115 V sur circuit réservé : sectionneur verrouillable de 15 A.", "Les sectionneurs à vue du contrôleur ou à côté, avant la livraison.", "Une prise de téléphone et une prise réseau à côté.", "Éclairage de 100 lux, interrupteur à 18 po de l'accès. Entre 0 et 40 °C."]}, "filage": {"titre": "Le filage de Savaria", "qui": "Savaria", "lignes": ["Savaria passe ses fils dans le puits ouvert et vérifie la structure.", "Rien n'est fermé avant son accord."]}, "supports": {"titre": "Les supports du rail", "qui": "Savaria; fond solide par la charpente", "vue": [-1.75, 0.2, 380, 25.25, 110, -28.5], "lignes": ["7 supports, à 39, 71, 103, 135, 167, 199 et 218 po du fond de la fosse.", "Chaque support fait 39 po de large : du solide derrière, à ces hauteurs.", "4 ancrages au moins par support : tire-fonds de ½ × 3 po dans le bois."]}, "rail": {"titre": "Le rail", "qui": "Savaria", "lignes": ["Rail double en T, 220 po de haut, en trois longueurs : 96, 96 et 28 po.", "Fixé au mur porteur seulement."]}, "moteur": {"titre": "Le moteur", "qui": "Savaria", "vue": [-2.3, 0.35, 230, 25.25, 205, -28.5], "lignes": ["En haut du rail : il n'y a pas de salle mécanique.", "2 HP, 240 V monophasé, avec frein. Entraînement par deux chaînes à rouleaux.", "Le dessus du moteur arrive à 5 ½ po du plafond du puits."]}, "cabine": {"titre": "La cabine", "qui": "Savaria", "lignes": ["Commandée : 36 × 60 po à l'intérieur, 37 ½ × 62 ½ po hors tout.", "Demandée : environ 36 × 50 po à l'intérieur (37 ½ × 52 ½ po hors tout, par calcul). À confirmer par Savaria.", "80 po de haut à l'intérieur. 950 lb, 40 pieds par minute.", "13 po libres au-dessus de la cabine, en haut de sa course.", "Barrière accordéon automatique en acrylique clair.", "Plancher : contreplaqué de ¾ po livré, ¾ po prévu pour le revêtement, que nous posons."]}, "portes": {"titre": "Les portes palières", "qui": "Groupe Metcalf; serrures par Savaria", "vue": [-3.05, 0.14, 400, 25.25, 95, -28.5], "lignes": ["Une par étage, du même côté.", "Battante, à âme pleine, 1 ¾ po : obligatoire.", "Face arrière de la porte à ¾ po au plus du puits.", "Serrure de Savaria à 80 po du plancher, quelle que soit la hauteur de la porte.", "Poignée obligatoire.", "Modèle et sens des charnières : à fixer."]}}, "ordre": ["empreinte", "fosse", "ouverture", "murrail", "murs", "linteaux", "trappe", "elecfosse", "controleur", "filage", "supports", "rail", "moteur", "cabine", "portes"]};
+(function(){
+var v=document.getElementById('vis'),im=v.querySelector('img');
+document.addEventListener('click',function(ev){var a=ev.target.closest('a.zoom');if(a){ev.preventDefault();im.src=a.getAttribute('href');v.classList.add('on');return;}if(ev.target.closest('#vis')){v.classList.remove('on');im.removeAttribute('src');}});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')v.classList.remove('on');});
+})();
+(function(){
+if(!window.THREE){return;}
+var W=50.5,L=57,LC=67,M=4.5,PIT=8,TR=132,TOP=228,AX=29.5,XA=W-29.25;
+var cv=document.getElementById('scene'),boite=document.getElementById('atelier');
+var R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true});}catch(e){cv.style.display='none';return;}
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var S=new THREE.Scene();S.background=new THREE.Color(0x0e1826);S.fog=new THREE.Fog(0x0e1826,900,2400);
+var C=new THREE.PerspectiveCamera(36,1,2,6000);
+S.add(new THREE.HemisphereLight(0xffffff,0x3b4a61,.92));
+var sol=new THREE.DirectionalLight(0xffffff,.55);sol.position.set(-260,520,-340);S.add(sol);
+var sol2=new THREE.DirectionalLight(0xffffff,.25);sol2.position.set(300,200,300);S.add(sol2);
+
+// ---------- outils ----------
+function mat(c,o,opt){var m=new THREE.MeshLambertMaterial(Object.assign({color:c},opt||{}));if(o!==undefined&&o<1){m.transparent=true;m.opacity=o;}m.userData.o=(o===undefined?1:o);return m;}
+// boîte de x0 à x1, de y0 à y1, de n0 à n1 (n = distance du fond du puits vers la porte; le nord est du côté de la porte)
+function B(x0,x1,y0,y1,n0,n1,m){var g=new THREE.BoxGeometry(Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(n1-n0));var b=new THREE.Mesh(g,m);b.position.set((x0+x1)/2,(y0+y1)/2,-(n0+n1)/2);return b;}
+function P3(x,y,n){return new THREE.Vector3(x,y,-n);}
+var PIECES={},cliquables=[];
+function piece(k,de,objs,opt){var g=new THREE.Group();objs.forEach(function(o){g.add(o);o.traverse(function(q){q.userData.k=k;if(q.isMesh){q.material=q.material.clone();cliquables.push(q);}});});
+  g.userData={k:k,de:de,a:(opt&&opt.a)||99,t:1};S.add(g);PIECES[k]=g;return g;}
+function ligne(pts,c,tirets){var g=new THREE.BufferGeometry().setFromPoints(pts);var m=tirets?new THREE.LineDashedMaterial({color:c,dashSize:4,gapSize:3}):new THREE.LineBasicMaterial({color:c});var l=new THREE.Line(g,m);if(tirets)l.computeLineDistances();return l;}
+function cadre(x0,x1,n0,n1,y,c,tirets){return ligne([P3(x0,y,n0),P3(x1,y,n0),P3(x1,y,n1),P3(x0,y,n1),P3(x0,y,n0)],c,tirets);}
+function aretes(mesh,c){var e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color:c}));e.position.copy(mesh.position);e.rotation.copy(mesh.rotation);return e;}
+function etiq(txt,c,fond){var k=document.createElement('canvas'),x=k.getContext('2d'),f='600 44px "JetBrains Mono",Consolas,monospace';x.font=f;var w=Math.ceil(x.measureText(txt).width)+36;k.width=w;k.height=68;x=k.getContext('2d');x.font=f;
+  x.fillStyle=fond||'rgba(9,16,27,.88)';x.fillRect(0,0,w,68);x.fillStyle=c||'#fff';x.textBaseline='middle';x.fillText(txt,18,36);
+  var t=new THREE.CanvasTexture(k);t.minFilter=THREE.LinearFilter;var s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,sizeAttenuation:false,transparent:true}));
+  s.scale.set(.026*w/68,.026,1);s.renderOrder=20;return s;}
+function cote(a,b,txt,c,dec){var g=new THREE.Group(),col=new THREE.Color(c||'#ffffff');g.add(ligne([a,b],col));
+  var d=b.clone().sub(a).normalize(),p=Math.abs(d.y)>.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0);
+  [a,b].forEach(function(q){g.add(ligne([q.clone().addScaledVector(p,2.2),q.clone().addScaledVector(p,-2.2)],col));});
+  var e=etiq(txt,c||'#fff');e.position.copy(a.clone().add(b).multiplyScalar(.5));if(dec)e.position.add(dec);g.add(e);return g;}
+
+// ---------- planchers posés sur le plan ----------
+var TL=new THREE.TextureLoader();
+function plancher(src,y,cx,o,lim){var t=TL.load(src);t.anisotropy=8;var g=new THREE.Group();
+  var X0=cx-166.67,X1=cx+166.67,N0=-65.7,N1=212.1,m=new THREE.MeshBasicMaterial({map:t,transparent:o<1,opacity:o,side:THREE.DoubleSide});
+  function q(x0,x1,n0,n1){var ge=new THREE.BufferGeometry();
+    ge.setAttribute('position',new THREE.Float32BufferAttribute([x0,y,-n0,x1,y,-n0,x1,y,-n1,x0,y,-n1],3));
+    function u(x){return (x-X0)/(X1-X0);}function w(n){return (n-N0)/(N1-N0);}
+    ge.setAttribute('uv',new THREE.Float32BufferAttribute([u(x0),w(n0),u(x1),w(n0),u(x1),w(n1),u(x0),w(n1)],2));ge.setIndex([0,1,2,0,2,3]);g.add(new THREE.Mesh(ge,m));}
+  var a=-M,b=W+M,c=-M,d=L+M,x0=lim?lim[0]:X0,x1=lim?lim[1]:X1,n0=lim?lim[2]:N0,n1=lim?lim[3]:N1;q(x0,x1,n0,c);q(x0,x1,d,n1);q(x0,a,c,d);q(b,x1,c,d);
+  if(lim){g.add(cadre(x0,x1,n0,n1,y,0x3d5a85));}return g;}
+var rdc=plancher('img/plan-rdc.jpg',0,5.83,1);S.add(rdc);
+var etg=plancher('img/plan-etage.jpg',TR,6.53,.88,[-48,W+48,-26,L+100]);S.add(etg);
+
+// ---------- matières ----------
+var cBrut=0xd9b47c,cGypse=0xf3f2ec;
+function mMur(){return mat(cBrut,.5,{side:THREE.DoubleSide});}
+var mBeton=mat(0x98a2ae,1,{side:THREE.DoubleSide}),mBois=mat(0xc8924a),mAcier=mat(0x596679),mRail=mat(0x1c2533),mMoteur=mat(0x2f6fed),mCab=mat(0xbcd7ff,.34,{side:THREE.DoubleSide}),mCabS=mat(0xe9eef6),mPorte=mat(0xa26a36),mElec=mat(0xf5b301),mCtrl=mat(0xf97316,.85),mVert=0x34d17a,mRouge=0xff6b57;
+
+// ---------- 0. empreinte et volume à confirmer ----------
+var fant=B(2.5,40,0,83,3.5,56,mat(0x34d17a,.08));var fantA=aretes(fant,mVert);
+piece('empreinte',0,[cadre(0,W,0,L,.4,mVert),cadre(0,W,0,L,TR+.4,mVert),cadre(0,W,L,LC,.4,mRouge,true),cadre(0,W,L,LC,TR+.4,mRouge,true)]);
+piece('reperes',0,[(function(){var e=etiq('PUITS 50 ½ × 57','#34d17a');e.position.copy(P3(W/2,TR+4,L/2));return e;})(),
+  (function(){var e=etiq('67 commandé','#ff6b57');e.position.copy(P3(W/2,TR+4,LC+14));return e;})(),
+  (function(){var e=etiq('NORD · côté de la porte','#cfe0ff','rgba(9,16,27,.7)');e.position.copy(P3(W/2,TR+4,L+70));e.scale.multiplyScalar(.8);return e;})()],{a:2});
+piece('gabarit',1,[fant,fantA],{a:7});
+
+// ---------- 2. fosse, ouverture, murs ----------
+piece('fosse',2,[B(0,W,-PIT-1,-PIT,0,L,mBeton),B(-.6,0,-PIT,0,0,L,mBeton),B(W,W+.6,-PIT,0,0,L,mBeton),B(0,W,-PIT,0,-.6,0,mBeton),B(0,W,-PIT,0,L,L+.6,mBeton)]);
+piece('ouverture',2,[B(-M-3,W+M+3,TR-11,TR-.2,-M-3,-M,mBois),B(-M-3,W+M+3,TR-11,TR-.2,L+M,L+M+3,mBois),B(-M-3,-M,TR-11,TR-.2,-M,L+M,mBois),B(W+M,W+M+3,TR-11,TR-.2,-M,L+M,mBois)]);
+var mursPleins=[],murOuest;
+(function(){var e=B(W,W+M,-PIT,TOP,-M,L+M,mMur());mursPleins.push(e);
+  piece('murrail',2,[e,B(W-.5,W,-PIT,TOP,AX-18.5-1.6,AX-18.5+1.6,mBois),B(W-.5,W,-PIT,TOP,AX+18.5-1.6,AX+18.5+1.6,mBois),B(W-.3,W,-PIT,TOP,AX-1,AX+1,mat(0xe7c58f))]);
+  var s=B(-M,W+M,-PIT,TOP,-M,0,mMur());murOuest=B(-M,0,-PIT,TOP,0,L+M,mMur());
+  var n=[B(-M,XA-18,-PIT,TOP,L,L+M,mMur()),B(XA+18,W,-PIT,TOP,L,L+M,mMur()),B(XA-18,XA+18,-PIT,0,L,L+M,mMur()),B(XA-18,XA+18,86,TR,L,L+M,mMur()),B(XA-18,XA+18,TR+86,TOP,L,L+M,mMur())];
+  mursPleins.push(s,murOuest);n.forEach(function(q){mursPleins.push(q);});
+  piece('murs',2,[s,murOuest].concat(n));
+  piece('linteaux',2,[B(XA-21,XA+21,80,86,L,L+M,mBois),B(XA-21,XA+21,TR+80,TR+86,L,L+M,mBois)]);
+  piece('trappe',2,[B(W-11.5,W-5,215.8,222.3,L-.2,L+M+.2,mat(0x111827))]);
+})();
+
+// ---------- 3. cotes ----------
+var gc=new THREE.Group();
+gc.add(cote(P3(0,1,L+M+22),P3(W,1,L+M+22),'50 ½ finis','#ffffff',new THREE.Vector3(0,-6,0)));
+gc.add(cote(P3(-M-8,TOP+8,0),P3(-M-8,TOP+8,L),'57 · à confirmer','#34d17a',new THREE.Vector3(0,5,0)));
+var xh=W+M+12,nh=L+M+10;
+gc.add(cote(P3(xh,-PIT,nh),P3(xh,0,nh),'fosse 8','#ffffff',new THREE.Vector3(10,0,-6)));
+gc.add(cote(P3(xh,0,nh),P3(xh,TR,nh),'course 132 · à mesurer','#ffd166',new THREE.Vector3(10,0,-6)));
+gc.add(cote(P3(xh,TR,nh),P3(xh,TOP,nh),'96 libres','#ffffff',new THREE.Vector3(10,0,-6)));
+gc.add(cote(P3(xh+26,-PIT,nh),P3(xh+26,TOP,nh),'236 au total','#8fb4ff',new THREE.Vector3(12,30,-8)));
+gc.add(cote(P3(XA-18,92,L+M+1),P3(XA+18,92,L+M+1),'porte 36 × 80','#ffffff',new THREE.Vector3(0,6,0)));
+[['MOTEUR',P3(W-4,TOP+2,AX)],['MUR PORTEUR DU RAIL',P3(W+M+3,170,AX)],['FOSSE',P3(W/2,-PIT-5,L/2)]].forEach(function(t){var e=etiq(t[0],'#cfe0ff','rgba(9,16,27,.7)');e.position.copy(t[1]);e.scale.multiplyScalar(.8);gc.add(e);});
+gc.userData={de:3};S.add(gc);
+
+// ---------- 4. électricité ----------
+piece('elecfosse',4,[B(3,7,8,12,L-1.6,L,mElec),B(3,7,46,50,L-1.6,L,mElec),B(2,8,62,66,L-2.4,L,mat(0xfff3b0,1,{emissive:0xffe066,emissiveIntensity:.6}))]);
+piece('controleur',4,[B(W-7.2,W-.5,10,33,AX-12.2,AX+12.2,mCtrl),
+  (function(){var e=etiq('CONTRÔLEUR · endroit à fixer','#ffb37a');e.position.copy(P3(W-4,40,AX));e.scale.multiplyScalar(.75);return e;})()]);
+// ---------- 5. filage ----------
+piece('filage',5,[ligne([P3(W-2,-PIT+1,AX-6),P3(W-2,214,AX-6)],0xfacc15),ligne([P3(W-2,-PIT+1,AX+6),P3(W-2,214,AX+6)],0xfacc15),ligne([P3(W-2,22,AX),P3(20,2,L-2),P3(5,10,L-1)],0xfacc15),ligne([P3(W-3,214,AX),P3(XA+17,80,L-.5)],0xfacc15),ligne([P3(W-3,214,AX+3),P3(XA+17,TR+80,L-.5)],0xfacc15)]);
+
+// ---------- 7. ascenseur ----------
+piece('supports',7,[39,71,103,135,167,199,218].map(function(h){return B(W-1.6,W-.4,h-PIT-1.5,h-PIT+1.5,AX-19.5,AX+19.5,mAcier);}));
+piece('rail',7,[B(W-5,W-2.6,-PIT,212,AX-17,AX-15,mRail),B(W-5,W-2.6,-PIT,212,AX+15,AX+17,mRail)]);
+piece('moteur',7,[B(W-9.5,W-1,212,214,AX-17,AX+17,mAcier),B(W-9,W-1.5,214,222.5,AX-9,AX+6,mMoteur),B(W-8,W-2.5,215,221.5,AX+6,AX+13,mat(0x9fb3cc))]);
+var cab=new THREE.Group();
+(function(){var x0=2.5,x1=40,n0=3.5,n1=56;
+  cab.add(B(x0,x1,0,1.5,n0,n1,mCabS));cab.add(B(x0,x1,81.5,83,n0,n1,mCabS));
+  cab.add(B(x0,x0+.7,1.5,81.5,n0,n1,mCab));cab.add(B(x1-.7,x1,1.5,81.5,n0,n1,mCab));cab.add(B(x0,x1,1.5,81.5,n0,n0+.7,mCab));
+  cab.add(B(x0+.7,x0+2.2,34,35.6,n0+6,n1-8,mAcier));            // main courante
+  cab.add(B(x1-1.6,x1-.7,40,62,n1-13,n1-5,mat(0x1f2937)));      // tableau de commande
+  cab.add(B(x1,W-5,2,78,AX-16,AX+16,mAcier));                    // chariot
+  var c=B(x0,x1,0,83,n0,n1,mCab);cab.add(aretes(c,0xffffff));
+  var bar=B(x0+.6,x1-.6,1.5,81.5,n1-.6,n1,mat(0xdff3ff,.22,{side:THREE.DoubleSide}));bar.name='barriere';cab.add(bar);})();
+piece('cabine',7,[cab]);
+// ---------- 8. portes ----------
+var portes=[];
+[0,TR].forEach(function(y){var g=new THREE.Group();g.position.copy(P3(XA-18,y,L+.75));var p=B(0,36,0,80,0,1.75,mPorte);p.position.set(18,40,-.875);g.add(p);
+  var s=B(14,22,78,80.4,-.4,2.2,mat(0x111827));s.position.set(18,79.2,-.9);s.name='serrure';s.visible=false;g.add(s);
+  var po=B(31,33,36,42,1.6,3.4,mAcier);po.position.set(32,39,-2.6);g.add(po);portes.push(g);});
+piece('portes',8,portes);
+
+// ---------- étapes ----------
+var ET=DONNEES.etapes,INFO=DONNEES.pieces,etape=0,opt={coupe:true,cotes:true,etage:true},lecture=false,minuteur=0,cabY=0,cabCible=0,ouv=0,ouvCible=0,auto=0;
+var txt=document.getElementById('texte'),bar=document.getElementById('etapes');
+ET.forEach(function(e,i){var b=document.createElement('button');b.textContent=(i?i+'. ':'')+e.court;b.onclick=function(){arreter();aller(i);};bar.appendChild(b);});
+var cam={az:-2.35,el:.32,d:520,t:new THREE.Vector3(W/2,95,-L/2)},but={az:-2.35,el:.32,d:520,t:new THREE.Vector3(W/2,95,-L/2)};
+function viser(v){but.az=v[0];but.el=v[1];but.d=v[2];but.t.set(v[3],v[4],v[5]);
+  while(but.az-cam.az>Math.PI)cam.az+=2*Math.PI;while(cam.az-but.az>Math.PI)cam.az-=2*Math.PI;}
+function aller(i,garder){etape=i;var e=ET[i];txt.querySelector('.qui').textContent=(i?'Étape '+i+' sur '+(ET.length-1)+' · ':'')+e.qui;txt.querySelector('h3').textContent=e.titre;txt.querySelector('p').textContent=e.texte;
+  [].forEach.call(bar.children,function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('vu',k<i);});
+  Object.keys(PIECES).forEach(function(k){var g=PIECES[k],v=i>=g.userData.de&&i<g.userData.a;if(v&&!g.visible){g.userData.t=0;}g.visible=v;});
+  gc.visible=opt.cotes&&i>=3;
+  mursPleins.forEach(function(m){m.material.color.set(i>=6?cGypse:cBrut);m.material.opacity=i>=6?.96:.5;m.material.transparent=true;});
+  portes.forEach(function(g){g.getObjectByName('serrure').visible=i>=9;});
+  murOuest.visible=!opt.coupe;etg.visible=opt.etage;
+  if(!garder){viser(e.vue);auto=(i===9)?1:0;minuteur=0;}if(i<9){cabCible=0;ouvCible=0;auto=0;}
+  var bt=bar.children[i];if(bt&&bt.scrollIntoView)bar.scrollLeft=Math.max(0,bt.offsetLeft-bar.clientWidth/2+bt.clientWidth/2);
+  }
+function arreter(){lecture=false;document.getElementById('jouer').textContent='▶ Jouer le film';}
+document.getElementById('jouer').onclick=function(){if(lecture){arreter();return;}lecture=true;this.textContent='❚❚ Pause';aller(etape>=ET.length-1?0:etape);};
+function bascule(id,cle){var b=document.getElementById(id);b.onclick=function(){opt[cle]=!opt[cle];b.classList.toggle('on',opt[cle]);aller(etape,true);};}
+bascule('coupe','coupe');bascule('cotes','cotes');bascule('etage','etage');
+document.getElementById('monter').onclick=function(){arreter();if(etape<7)aller(9);auto=0;cabCible=cabCible>1?0:TR;ouvCible=0;this.textContent=cabCible>1?'Faire descendre la cabine':'Faire monter la cabine';};
+var VUES=[[-2.35,.32,520,W/2,95,-L/2],[-3.14,.12,470,W/2,100,-L/2],[-1.57,.1,470,W/2,100,-L/2],[-2.5,1.35,430,W/2,60,-L/2],[-2.2,.25,210,W/2,20,-L/2],[-2.3,.3,230,W/2,190,-L/2]],iv=0;
+document.getElementById('vues').onclick=function(){arreter();iv=(iv+1)%VUES.length;viser(VUES[iv]);};
+document.getElementById('plein').onclick=function(){if(document.fullscreenElement){document.exitFullscreen();}else if(boite.requestFullscreen){boite.requestFullscreen();}};
+
+// ---------- fiche d'une pièce ----------
+var fiche=document.getElementById('fiche'),liste=document.getElementById('pieces');
+function montrer(k){var d=INFO[k];if(!d)return;fiche.innerHTML='<button aria-label="Fermer">×</button><div class="qui"></div><h3></h3><ul></ul>';
+  fiche.querySelector('.qui').textContent=d.qui;fiche.querySelector('h3').textContent=d.titre;var u=fiche.querySelector('ul');d.lignes.forEach(function(l){var li=document.createElement('li');li.textContent=l;u.appendChild(li);});
+  fiche.querySelector('button').onclick=function(){fiche.classList.remove('on');};fiche.classList.add('on');}
+DONNEES.ordre.forEach(function(k){var b=document.createElement('button');b.textContent=INFO[k].titre;b.onclick=function(){arreter();var g=PIECES[k];if(g&&!g.visible)aller(Math.max(g.userData.de,etape>=g.userData.a?g.userData.de:etape));montrer(k);if(INFO[k].vue)viser(INFO[k].vue);document.getElementById('atelier').scrollIntoView({block:'nearest'});};liste.appendChild(b);});
+
+// ---------- souris et doigts ----------
+var pts={},bouge=0,pince=0;
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};bouge=0;});
+cv.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p)return;var ids=Object.keys(pts);
+  if(ids.length===1){var dx=e.clientX-p.x,dy=e.clientY-p.y;bouge+=Math.abs(dx)+Math.abs(dy);if(bouge>4){arreter();but.az-=dx*.006;but.el=Math.max(-.25,Math.min(1.5,but.el+dy*.005));cam.az=but.az;cam.el=but.el;}}
+  p.x=e.clientX;p.y=e.clientY;
+  if(ids.length===2){var a=pts[ids[0]],b=pts[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(pince){but.d=Math.max(110,Math.min(1100,but.d*pince/d));cam.d=but.d;}pince=d;bouge=99;}});
+function fin(e){delete pts[e.pointerId];pince=0;if(bouge<5&&e.type==='pointerup')toucher(e);}
+cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+cv.addEventListener('wheel',function(e){e.preventDefault();arreter();but.d=Math.max(110,Math.min(1100,but.d*(e.deltaY>0?1.1:.9)));},{passive:false});
+var ray=new THREE.Raycaster(),sv=new THREE.Vector2();
+function toucher(e){var r=cv.getBoundingClientRect();sv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(sv,C);
+  var h=ray.intersectObjects(cliquables.filter(function(m){if(!INFO[m.userData.k])return false;var g=m;while(g){if(!g.visible)return false;g=g.parent;}return true;}),false);
+  if(h.length){arreter();montrer(h[0].object.userData.k);}}
+
+// ---------- boucle ----------
+function taille(){var w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.floor(w*R.getPixelRatio())||cv.height!==Math.floor(h*R.getPixelRatio())){R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();}}
+var avant=performance.now();
+function tic(t){var dt=Math.min(.25,(t-avant)/1000);avant=t;taille();
+  var k=1-Math.pow(.02,dt);cam.az+=(but.az-cam.az)*k;cam.el+=(but.el-cam.el)*k;cam.d+=(but.d-cam.d)*k;cam.t.lerp(but.t,k);
+  var dd=cam.d*(C.aspect<1.2?Math.min(1.6,1.2/C.aspect):1);C.position.set(cam.t.x+dd*Math.cos(cam.el)*Math.sin(cam.az),cam.t.y+dd*Math.sin(cam.el),cam.t.z+dd*Math.cos(cam.el)*Math.cos(cam.az));C.lookAt(cam.t);
+  Object.keys(PIECES).forEach(function(n){var g=PIECES[n];if(g.visible&&g.userData.t<1){g.userData.t=Math.min(1,g.userData.t+dt/1.1);var u=g.userData.t,e=1-Math.pow(1-u,3);g.position.y=(1-e)*46;
+      g.traverse(function(q){if(q.material&&q.material.userData&&q.material.userData.o!==undefined&&!q.material.map){var o=mursPleins.indexOf(q)>=0?(etape>=6?.96:.5):q.material.userData.o;q.material.transparent=true;q.material.opacity=o*e;if(u>=1&&o>=1&&mursPleins.indexOf(q)<0){q.material.transparent=false;}}});
+      if(u>=1)g.position.y=0;}});
+  // la cabine : en service à l'étape 9
+  if(auto){auto+=dt;var c=auto%26;ouvCible=(c<3||c>23||(c>10&&c<16))?1:0;cabCible=(c>=4.5&&c<21.5)?TR:0;if(c>=17.5)cabCible=0;}
+  var vit=22*dt;if(ouv<.06){cabY+=Math.max(-vit,Math.min(vit,cabCible-cabY));}
+  var po=(Math.abs(cabCible-cabY)<.5)?ouvCible:0;ouv+=Math.max(-dt*.9,Math.min(dt*.9,po-ouv));
+  cab.position.y=cabY;var ba=cab.getObjectByName('barriere');if(ba)ba.scale.x=1-ouv*.86,ba.position.x=21.25-ouv*16;
+  portes.forEach(function(g,i){var ici=(i===0&&cabY<1)||(i===1&&cabY>TR-1);g.rotation.y=(ici?ouv:0)*1.75;});
+  if(lecture){minuteur+=dt;if(minuteur>(ET[etape].duree||7)){if(etape<ET.length-1){aller(etape+1);}else{arreter();}}}
+  R.render(S,C);requestAnimationFrame(tic);}
+aller(0);requestAnimationFrame(tic);
+window.__asc={aller:aller,viser:viser,net:function(){cam.az=but.az;cam.el=but.el;cam.d=but.d;cam.t.copy(but.t);Object.keys(PIECES).forEach(function(n){PIECES[n].userData.t=.999;});}};
+})();
+</script></body></html>
